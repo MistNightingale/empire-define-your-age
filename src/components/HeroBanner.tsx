@@ -44,17 +44,26 @@ export const HeroBanner: React.FC<{ cards: EmpireCard[] }> = ({ cards }) => {
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-amber-500/50 to-transparent" />
 
       {/* Content */}
-      <div className="relative flex flex-wrap items-end justify-between gap-4 px-5 py-5 sm:px-7 sm:py-6">
-        <div className="min-w-0">
-          <p className="text-[11px] font-bold tracking-[0.35em] text-amber-300/90">
-            ENGINE · DECK BUILDING · 4X
-          </p>
-          <h2 className="font-display mt-1 text-3xl font-black tracking-wide sm:text-4xl">
-            <span className="gold-text">帝國 EMPIRE</span>
-          </h2>
-          <p className="mt-1.5 max-w-xl text-xs leading-relaxed text-slate-300">
-            建設產出引擎、擴張內政與軍工牌庫、築起奇觀，或以軍勢觸發中途完結。
-          </p>
+      <div className="relative flex flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-7 sm:py-6">
+        <div className="flex min-w-0 items-center gap-4">
+          <div className="hidden shrink-0 rounded-2xl border border-amber-300/60 bg-[#f6ebd3]/95 px-3.5 py-2 shadow-[0_8px_24px_-6px_rgba(0,0,0,0.65)] sm:block">
+            <img
+              src="./empire_logo.png"
+              alt="EMPIRE Official Logo"
+              className="h-14 w-auto object-contain"
+            />
+          </div>
+          <div className="min-w-0">
+            <p className="text-[11px] font-bold tracking-[0.35em] text-amber-300/90">
+              ENGINE · DECK BUILDING · 4X
+            </p>
+            <h2 className="font-display mt-1 text-3xl font-black tracking-wide sm:text-4xl">
+              <span className="gold-text">帝國 EMPIRE</span>
+            </h2>
+            <p className="mt-1.5 max-w-xl text-xs leading-relaxed text-slate-300">
+              建設產出引擎、擴張內政與軍工牌庫、築起奇觀，或以軍勢觸發中途完結。
+            </p>
+          </div>
         </div>
 
         <div className="flex flex-wrap gap-2">

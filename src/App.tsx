@@ -523,8 +523,12 @@ export function App() {
       <header className="sticky top-0 z-30 border-b border-amber-500/30 bg-gradient-to-r from-slate-950 via-[#151b2f] to-slate-950 text-white shadow-[0_4px_24px_-6px_rgba(0,0,0,0.6)]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-3">
-            <div className="font-display flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-amber-200 via-amber-500 to-amber-700 text-lg font-black text-slate-950 shadow-[0_0_18px_-2px_rgba(245,158,11,0.65)] ring-1 ring-amber-200/60">
-              帝
+            <div className="flex h-10 w-14 shrink-0 items-center justify-center rounded-xl bg-[#f6ebd3] p-1 shadow-[0_0_16px_-2px_rgba(245,158,11,0.55)] ring-1 ring-amber-300/70">
+              <img
+                src="./empire_crest.png"
+                alt="EMPIRE Official Crest"
+                className="h-full w-full object-contain"
+              />
             </div>
             <div>
               <h1 className="font-display text-base font-black tracking-wider sm:text-lg">
