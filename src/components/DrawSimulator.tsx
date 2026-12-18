@@ -40,7 +40,9 @@ function shuffleArr<T>(arr: T[]): T[] {
 export const DrawSimulator: React.FC<{
   cards: EmpireCard[];
   onInspectCard: (c: EmpireCard) => void;
-}> = ({ cards, onInspectCard }) => {
+  queuedCards?: EmpireCard[];
+  onConsumeQueuedCards?: () => void;
+}> = ({ cards, onInspectCard, queuedCards, onConsumeQueuedCards }) => {
   const civilizations = useMemo(
     () => cards.filter((c) => c.category === '文明'),
     [cards]
@@ -271,6 +273,36 @@ export const DrawSimulator: React.FC<{
     if (rep) {
       setDrawLog(`已將《${card.card_name}》加入${actualTarget === 'civil' ? '內政' : '軍工'}牌庫，並自動取代 1 張《${rep}》。`);
     }
+  };
+
+  const importQueuedCards = (wildPref: 'civil' | 'military') => {
+    if (!queuedCards || queuedCards.length === 0) return;
+    const nc = [...civilDeck];
+    const nm = [...milDeck];
+    const addedNames: string[] = [];
+    const replacedNames: string[] = [];
+    queuedCards.forEach((card) => {
+      const item: DeckItem = {
+        uid: `${card.id}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        card,
+      };
+      const target: 'civil' | 'military' =
+        card.deck_eligibility === 'civil'
+          ? 'civil'
+          : card.deck_eligibility === 'military'
+            ? 'military'
+            : wildPref;
+      const rep = insertCardApplyingReplacement(nc, nm, item, target);
+      addedNames.push(card.card_name);
+      if (rep) replacedNames.push(`${card.card_name}→取代「${rep}」`);
+    });
+    setCivilDeck(nc);
+    setMilDeck(nm);
+    setCivilPile(shuffleArr(nc));
+    setMilPile(shuffleArr(nm));
+    const repMsg = replacedNames.length ? `（已執行取代：${replacedNames.join('、')}）` : '';
+    setDrawLog(`已從圖鑑匯入 ${addedNames.length} 張卡牌：${addedNames.join('、')}${repMsg}。`);
+    onConsumeQueuedCards?.();
   };
 
   const removeFromDeck = (uid: string, target: 'civil' | 'military') => {
@@ -599,7 +631,53 @@ export const DrawSimulator: React.FC<{
   const wildToMil = Math.max(0, totals.wild - clampedWildCivil);
 
   return (
-    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+    <div className="space-y-4">
+      {queuedCards && queuedCards.length > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-300 bg-emerald-50/90 px-4 py-3 shadow-xs">
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            <div className="flex items-center gap-2 text-xs font-extrabold text-emerald-900">
+              <Sparkles className="h-4 w-4 shrink-0 text-emerald-600" />
+              <span>從圖鑑待匯入的卡牌（共 {queuedCards.length} 張）</span>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {queuedCards.map((c, idx) => (
+                <span
+                  key={`${c.id}-${idx}`}
+                  className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-white px-2 py-0.5 text-[11px] font-bold text-slate-700"
+                >
+                  <span className="font-mono text-[10px] text-slate-400">{c.id}</span>
+                  <span>{c.card_name}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => importQueuedCards('civil')}
+              className="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-emerald-700"
+            >
+              自動依卡色匯入（紫卡入內政）
+            </button>
+            <button
+              type="button"
+              onClick={() => importQueuedCards('military')}
+              className="rounded-lg border border-emerald-400 bg-white px-3 py-1.5 text-xs font-bold text-emerald-800 shadow-xs transition hover:bg-emerald-100"
+            >
+              自動依卡色匯入（紫卡入軍工）
+            </button>
+            <button
+              type="button"
+              onClick={() => onConsumeQueuedCards?.()}
+              className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-100"
+            >
+              清空待匯入
+            </button>
+          </div>
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
       {/* Left: Deck Configuration */}
       <div className="space-y-4 lg:col-span-5">
         {/* Preset Selector */}
@@ -1232,6 +1310,7 @@ export const DrawSimulator: React.FC<{
             </div>
           )}
         </div>
+      </div>
       </div>
     </div>
   );

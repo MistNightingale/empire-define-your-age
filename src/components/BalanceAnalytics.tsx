@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { BarChart3, ShieldAlert, Swords, Layers, Coins } from 'lucide-react';
+import { BarChart3, ShieldAlert, Swords, Layers, Coins, Download } from 'lucide-react';
 import type { EmpireCard } from '../types/card';
 import { TagIcon } from './EmpireIcons';
 
@@ -451,11 +451,34 @@ export const BalanceAnalytics: React.FC<{
               四、全 32 文明牌庫價值（費用總和）分時代比較表
             </h2>
             <p className="mt-0.5 text-xs text-slate-600">
-              基礎牌庫 W-1–W-20 共 <strong>{deckValueData.baseTotal}</strong> 費（內政 {deckValueData.baseCivil} ＋ 軍工 {deckValueData.baseMil}，不含首都預先設置《斥候》）；時代 A（Age A / A_E，開局前加入之遠古牌）2 張平均淨增{' '}
+              基礎牌庫 W-1–X-20 共 <strong>{deckValueData.baseTotal}</strong> 費（內政 {deckValueData.baseCivil} ＋ 軍工 {deckValueData.baseMil}，不含首都預先設置《斥候》）；時代 A（Age A / A_E，開局前加入之遠古牌）2 張平均淨增{' '}
               <strong>+{deckValueData.avg2Net.toFixed(2)}</strong>（原始平均 +{deckValueData.avg2Raw.toFixed(2)}，已計入 1/12 機率抽中《貝幣》取代 1《耕種》）。
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 text-xs">
+            <button
+              type="button"
+              onClick={() => {
+                const headers = ['文明', '時代I專屬數', '時代I原始費', '取代扣除', '時代I淨增', '開局總值', '含2張時代A均值', '時代II專屬費', '時代III專屬費', '全時代總值'];
+                const esc = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`;
+                const lines = [
+                  headers.map(esc).join(','),
+                  ...displayedCivRows.map((r) =>
+                    [r.name, r.a1Count, r.a1Raw, r.repDed, r.a1Net, r.startDeck, r.startWith2A.toFixed(2), r.a2Sum, r.a3Sum, r.allAgesTotal].map(esc).join(',')
+                  ),
+                ];
+                const blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'empire_civ_deck_values.csv';
+                a.click();
+                URL.revokeObjectURL(url);
+              }}
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-bold text-slate-700 hover:bg-slate-50"
+            >
+              <Download className="h-3.5 w-3.5" /> 匯出 CSV
+            </button>
             <div className="flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 font-bold">
               {[
                 { k: 'all', lbl: `全部 (${deckValueData.civRows.length})` },

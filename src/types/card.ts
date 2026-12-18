@@ -43,6 +43,7 @@ export interface EmpireCard {
   deck_eligibility: 'civil' | 'military' | 'wild' | 'crisis' | 'public' | 'none';
   affiliation: string;
   card_name: string;
+  en_name?: string;
   cost: string;
   cost_num: number | null;
   cost_type: 'civil' | 'military' | 'wild_nomix' | 'wild_mix' | 'other' | 'none';

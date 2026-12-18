@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import {
   Search,
   LayoutGrid,
@@ -13,17 +13,36 @@ import {
   Sparkles,
   AlertTriangle,
   BarChart3,
+  Download,
+  GitCompare,
+  Trash2,
+  X,
 } from 'lucide-react';
 import rawCards from './data/cards.json';
 import rawBoardRules from './data/board_rules.json';
 import type { BoardRulesData, EmpireCard } from './types/card';
 import { PdfVisualCard, ProgrammaticCard, CardListRow } from './components/ProgrammaticCard';
 import { CardModal } from './components/CardModal';
-import { DrawSimulator } from './components/DrawSimulator';
-import { BoardReference } from './components/BoardReference';
-import { BalanceAnalytics } from './components/BalanceAnalytics';
+import { CardCompareModal } from './components/CardCompareModal';
+import { parseCombatStats } from './utils/combatStats';
 import { TagIcon } from './components/EmpireIcons';
 import { HeroBanner } from './components/HeroBanner';
+
+const DrawSimulator = lazy(() =>
+  import('./components/DrawSimulator').then((m) => ({ default: m.DrawSimulator }))
+);
+const BoardReference = lazy(() =>
+  import('./components/BoardReference').then((m) => ({ default: m.BoardReference }))
+);
+const BalanceAnalytics = lazy(() =>
+  import('./components/BalanceAnalytics').then((m) => ({ default: m.BalanceAnalytics }))
+);
+
+const TabFallback = () => (
+  <div className="rounded-2xl border border-slate-200 bg-white py-16 text-center text-sm font-semibold text-slate-500">
+    載入分頁模組中...
+  </div>
+);
 
 const ALL_CARDS = rawCards as EmpireCard[];
 const BASE_COUNT = ALL_CARDS.filter((c) => !c.is_expansion).length;
@@ -44,6 +63,13 @@ const CIV_FAMILY_CATS = new Set(['文明', '文明專屬卡', '文明專屬地�
 const CS_FAMILY_CATS = new Set(['城邦', '城邦單位']);
 const CIV_FACTION_LIST = ALL_CARDS.filter((c) => c.category === '文明').map((c) => c.card_name);
 const CS_FACTION_LIST = ALL_CARDS.filter((c) => c.category === '城邦').map((c) => c.card_name);
+const CIV_STAR_BY_NAME: Record<string, string> = {};
+ALL_CARDS.forEach((c) => {
+  if (c.category === '文明') {
+    const m = (c.restrictions || '').match(/難度[：:]\s*(\d+)\s*星/);
+    if (m) CIV_STAR_BY_NAME[c.card_name] = m[1];
+  }
+});
 
 type EffectOpt = { key: string; label: string; test: (c: EmpireCard) => boolean };
 
@@ -148,6 +174,22 @@ const MECHANIC_EFFECT_OPTIONS: EffectOpt[] = [
   },
   { key: 'reset_unit', label: '重置單位', test: (c) => cardFullText(c).includes('重置') },
   {
+    key: 'play_on_discard',
+    label: '棄置視為打出 (!)',
+    test: (c) =>
+      c.upper_trigger.includes('棄置時') || c.upper_effect.includes('棄置時視為打出'),
+  },
+  {
+    key: 'swift',
+    label: '迅捷 (忽略盯防)',
+    test: (c) => cardFullText(c).includes('迅捷'),
+  },
+  {
+    key: 'first_strike',
+    label: '先攻',
+    test: (c) => cardFullText(c).includes('先攻'),
+  },
+  {
     key: 'speed_buff',
     label: '移速 / 先攻 / 忽略盯防',
     test: (c) => /\+?\d*移速|先攻|忽略盯防/.test(cardFullText(c)),
@@ -161,7 +203,13 @@ const MECHANIC_EFFECT_OPTIONS: EffectOpt[] = [
   { key: 'capture_raze', label: '含攻陷/夷平', test: (c) => Boolean(c.capture_raze) },
 ];
 
-const EFFECT_OPTIONS: EffectOpt[] = [...RESOURCE_EFFECT_OPTIONS, ...MECHANIC_EFFECT_OPTIONS];
+// Endgame Scoring Cards are off-board objectives and should not be counted under playable game-mechanic filters.
+const EFFECT_OPTIONS: EffectOpt[] = [...RESOURCE_EFFECT_OPTIONS, ...MECHANIC_EFFECT_OPTIONS].map(
+  (o) => ({
+    ...o,
+    test: (c) => c.category !== '完結競逐卡' && o.test(c),
+  })
+);
 
 const CATEGORY_GROUPS = [
   {
@@ -287,9 +335,23 @@ export function App() {
   const [maxCost, setMaxCost] = useState<number>(() => Number(getInitialParam('max', '24')) || 24);
   const [onlyV85Changed, setOnlyV85Changed] = useState(() => getInitialParam('v85') === '1');
   const [onlyDiff, setOnlyDiff] = useState(() => getInitialParam('diff') === '1');
-  const [sortBy, setSortBy] = useState<'default' | 'cost_asc' | 'cost_desc' | 'name'>(() => {
+  const [civStar, setCivStar] = useState<'off' | 'all' | '1' | '2' | '3' | '4'>(() => {
+    const s = getInitialParam('star', 'off');
+    return s === 'all' || s === '1' || s === '2' || s === '3' || s === '4' ? s : 'off';
+  });
+  const [sortBy, setSortBy] = useState<
+    'default' | 'cost_asc' | 'cost_desc' | 'name' | 'atk_desc' | 'def_desc' | 'spd_desc' | 'stack_desc'
+  >(() => {
     const s = getInitialParam('sort', 'default');
-    return s === 'cost_asc' || s === 'cost_desc' || s === 'name' ? s : 'default';
+    return s === 'cost_asc' ||
+      s === 'cost_desc' ||
+      s === 'name' ||
+      s === 'atk_desc' ||
+      s === 'def_desc' ||
+      s === 'spd_desc' ||
+      s === 'stack_desc'
+      ? s
+      : 'default';
   });
   const [viewMode, setViewMode] = useState<'gallery' | 'grid' | 'list'>(() => {
     const v = getInitialParam('view');
@@ -298,6 +360,13 @@ export function App() {
   const [renderLimit, setRenderLimit] = useState<number>(60);
   const [modalCard, setModalCard] = useState<EmpireCard | null>(null);
   const [copiedUrl, setCopiedUrl] = useState(false);
+
+  // Simulator bridge & Side-by-side comparison state
+  const [simMounted, setSimMounted] = useState(() => getInitialParam('tab', 'browser') === 'simulator');
+  const [simQueue, setSimQueue] = useState<EmpireCard[]>([]);
+  const [simNotice, setSimNotice] = useState<string>('');
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [compareOpen, setCompareOpen] = useState(false);
 
   // Sync URL query params
   useEffect(() => {
@@ -316,6 +385,7 @@ export function App() {
     if (maxCost < 24) params.set('max', String(maxCost));
     if (onlyV85Changed) params.set('v85', '1');
     if (onlyDiff) params.set('diff', '1');
+    if (civStar !== 'off') params.set('star', civStar);
     if (sortBy !== 'default') params.set('sort', sortBy);
     if (viewMode !== 'gallery') params.set('view', viewMode);
 
@@ -337,6 +407,7 @@ export function App() {
     maxCost,
     onlyV85Changed,
     onlyDiff,
+    civStar,
     sortBy,
     viewMode,
   ]);
@@ -371,9 +442,33 @@ export function App() {
     setMaxCost(24);
     setOnlyV85Changed(false);
     setOnlyDiff(false);
+    setCivStar('off');
     setSortBy('default');
     setRenderLimit(60);
   };
+
+  const handleAddToSim = (card: EmpireCard) => {
+    setSimMounted(true);
+    setSimQueue((prev) => [...prev, card]);
+    setSimNotice(`已將《${card.card_name}》加入抽牌模擬器`);
+    window.setTimeout(() => setSimNotice(''), 2400);
+  };
+
+  const handleToggleCompare = (card: EmpireCard) => {
+    setCompareIds((prev) => {
+      if (prev.includes(card.id)) return prev.filter((id) => id !== card.id);
+      if (prev.length >= 3) return [...prev.slice(1), card.id];
+      return [...prev, card.id];
+    });
+  };
+
+  const compareCards = useMemo(
+    () =>
+      compareIds
+        .map((id) => ALL_CARDS.find((c) => c.id === id))
+        .filter((c): c is EmpireCard => Boolean(c)),
+    [compareIds]
+  );
 
   const qTokens = useMemo(
     () => query.trim().toLowerCase().split(/\s+/).filter(Boolean),
@@ -388,6 +483,10 @@ export function App() {
     if (scope === 'exp' && !c.is_expansion) return false;
     if (onlyV85Changed && !c.v85_change) return false;
     if (onlyDiff && !c.has_real_diff) return false;
+    if (civStar !== 'off') {
+      if (c.category !== '文明') return false;
+      if (civStar !== 'all' && CIV_STAR_BY_NAME[c.card_name] !== civStar) return false;
+    }
 
     if (selectedFaction) {
       if (selectedFaction.startsWith('civ:')) {
@@ -444,6 +543,30 @@ export function App() {
       res.sort((a, b) => (b.cost_num ?? -1) - (a.cost_num ?? -1) || a.pdf_page - b.pdf_page);
     } else if (sortBy === 'name') {
       res.sort((a, b) => a.card_name.localeCompare(b.card_name, 'zh-Hant'));
+    } else if (sortBy === 'atk_desc') {
+      res.sort(
+        (a, b) =>
+          (parseCombatStats(b.combat_stats).atk ?? -1) -
+            (parseCombatStats(a.combat_stats).atk ?? -1) || a.pdf_page - b.pdf_page
+      );
+    } else if (sortBy === 'def_desc') {
+      res.sort(
+        (a, b) =>
+          (parseCombatStats(b.combat_stats).def ?? -1) -
+            (parseCombatStats(a.combat_stats).def ?? -1) || a.pdf_page - b.pdf_page
+      );
+    } else if (sortBy === 'spd_desc') {
+      res.sort(
+        (a, b) =>
+          (parseCombatStats(b.combat_stats).spd ?? -1) -
+            (parseCombatStats(a.combat_stats).spd ?? -1) || a.pdf_page - b.pdf_page
+      );
+    } else if (sortBy === 'stack_desc') {
+      res.sort(
+        (a, b) =>
+          (parseCombatStats(b.combat_stats).stack ?? -1) -
+            (parseCombatStats(a.combat_stats).stack ?? -1) || a.pdf_page - b.pdf_page
+      );
     }
 
     return res;
@@ -453,6 +576,7 @@ export function App() {
     selectedFaction,
     onlyV85Changed,
     onlyDiff,
+    civStar,
     selectedCats,
     selectedFrames,
     selectedTags,
@@ -503,9 +627,66 @@ export function App() {
     });
 
     return { cats, frames, tags, trigs, effs };
-  }, [filteredCards, qTokens, scope, selectedFaction, onlyV85Changed, onlyDiff, selectedCats, selectedFrames, selectedTags, tagMode, selectedTriggers, selectedEffects, minCost, maxCost]);
+  }, [filteredCards, qTokens, scope, selectedFaction, onlyV85Changed, onlyDiff, civStar, selectedCats, selectedFrames, selectedTags, tagMode, selectedTriggers, selectedEffects, minCost, maxCost]);
 
   const displayedCards = filteredCards.slice(0, renderLimit);
+
+  const exportFilteredCsv = () => {
+    const headers = [
+      'ID',
+      'Expansion',
+      'Category',
+      'AgeCode',
+      'Frame',
+      'Affiliation',
+      'Name_ZH',
+      'Name_EN',
+      'Cost',
+      'Tags',
+      'UpperTrigger',
+      'UpperEffect',
+      'SetIncome',
+      'SetPassive',
+      'SetScoring',
+      'CombatStats',
+      'DestructionPenalty',
+      'CaptureRaze',
+    ];
+    const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const rows = filteredCards.map((c) =>
+      [
+        c.id,
+        c.is_expansion ? 'Yes' : 'No',
+        c.category,
+        c.age_code,
+        c.card_frame,
+        c.affiliation,
+        c.card_name,
+        c.en_name || '',
+        c.cost,
+        c.tags.join(' | '),
+        c.upper_trigger,
+        c.upper_effect,
+        c.set_income,
+        c.set_passive,
+        c.set_scoring,
+        c.combat_stats,
+        c.destruction_penalty,
+        c.capture_raze,
+      ]
+        .map(esc)
+        .join(',')
+    );
+    const blob = new Blob(['\ufeff' + [headers.map(esc).join(','), ...rows].join('\n')], {
+      type: 'text/csv;charset=utf-8;',
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `empire_cards_filtered_${filteredCards.length}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
 
   const shareCurrentUrl = async () => {
     try {
@@ -553,7 +734,10 @@ export function App() {
               <Library className="h-3.5 w-3.5" /> 卡牌資料庫
             </button>
             <button
-              onClick={() => setActiveTab('simulator')}
+              onClick={() => {
+                setSimMounted(true);
+                setActiveTab('simulator');
+              }}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition-colors ${
                 activeTab === 'simulator'
                   ? 'bg-gradient-to-b from-amber-300 to-amber-600 text-slate-950 shadow-[0_0_14px_-2px_rgba(245,158,11,0.7)]'
@@ -561,6 +745,11 @@ export function App() {
               }`}
             >
               <Dices className="h-3.5 w-3.5" /> 抽牌模擬器
+              {simQueue.length > 0 && (
+                <span className="rounded-full bg-emerald-500 px-1.5 py-0.2 text-[10px] font-black text-white">
+                  +{simQueue.length}
+                </span>
+              )}
             </button>
             <button
               onClick={() => setActiveTab('reference')}
@@ -605,7 +794,7 @@ export function App() {
                       setQuery(e.target.value);
                       setRenderLimit(60);
                     }}
-                    placeholder="即時搜尋卡名、效果、舊文字、文明（支援繁體與簡體中文，空白隔開多關鍵字）..."
+                    placeholder="即時搜尋卡名、效果、舊文字、文明（支援繁體、簡體中文與英文卡名／關鍵字）..."
                     className="w-full rounded-xl border border-slate-300 bg-slate-50 py-2 pr-3 pl-9 text-sm focus:border-blue-500 focus:bg-white focus:outline-none"
                   />
                 </div>
@@ -667,6 +856,10 @@ export function App() {
                   <option value="cost_asc">排序：費用低 → 高</option>
                   <option value="cost_desc">排序：費用高 → 低</option>
                   <option value="name">排序：卡牌名稱</option>
+                  <option value="atk_desc">排序：攻擊力高 → 低</option>
+                  <option value="def_desc">排序：防禦力高 → 低</option>
+                  <option value="spd_desc">排序：移速高 → 低</option>
+                  <option value="stack_desc">排序：屯兵上限高 → 低</option>
                 </select>
 
                 <div className="flex rounded-xl border border-slate-200 bg-slate-100 p-0.5 text-xs font-bold">
@@ -705,6 +898,14 @@ export function App() {
                 >
                   {copiedUrl ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Share2 className="h-3.5 w-3.5" />}
                   {copiedUrl ? '已複製連結' : '分享篩選'}
+                </button>
+
+                <button
+                  onClick={exportFilteredCsv}
+                  className="inline-flex items-center gap-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
+                  title="匯出目前篩選結果為 CSV 試算表"
+                >
+                  <Download className="h-3.5 w-3.5" /> 匯出 CSV
                 </button>
 
                 <button
@@ -834,6 +1035,42 @@ export function App() {
                   >
                     <AlertTriangle className="h-3.5 w-3.5" /> 符號與舊文有差異
                   </button>
+
+                  <div
+                    className="flex items-center gap-1 rounded-lg border border-teal-200 bg-teal-50/70 px-1.5 py-0.5 font-bold"
+                    title="只顯示文明首都卡（再次點擊已選項目或按 × 可清除篩選）"
+                  >
+                    <span className="text-[11px] text-teal-900">文明難度：</span>
+                    {(['all', '1', '2', '3', '4'] as const).map((st) => (
+                      <button
+                        key={st}
+                        onClick={() => {
+                          setCivStar(civStar === st ? 'off' : st);
+                          setRenderLimit(60);
+                        }}
+                        className={`rounded px-1.5 py-0.5 text-[11px] transition-colors ${
+                          civStar === st
+                            ? 'bg-teal-700 text-white'
+                            : 'text-teal-800 hover:bg-teal-100'
+                        }`}
+                      >
+                        {st === 'all' ? '全部文明' : `${st}★`}
+                      </button>
+                    ))}
+                    {civStar !== 'off' && (
+                      <button
+                        onClick={() => {
+                          setCivStar('off');
+                          setRenderLimit(60);
+                        }}
+                        className="ml-0.5 rounded px-1 py-0.5 text-[11px] text-teal-700 hover:bg-teal-200/70"
+                        title="清除文明難度篩選"
+                        aria-label="清除文明難度篩選"
+                      >
+                        ×
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
 
@@ -1012,13 +1249,27 @@ export function App() {
             ) : viewMode === 'gallery' ? (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {displayedCards.map((card) => (
-                  <PdfVisualCard key={card.id} card={card} onSelect={setModalCard} />
+                  <PdfVisualCard
+                    key={card.id}
+                    card={card}
+                    onSelect={setModalCard}
+                    onAddToSim={handleAddToSim}
+                    isComparing={compareIds.includes(card.id)}
+                    onToggleCompare={handleToggleCompare}
+                  />
                 ))}
               </div>
             ) : viewMode === 'grid' ? (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {displayedCards.map((card) => (
-                  <ProgrammaticCard key={card.id} card={card} onSelect={setModalCard} />
+                  <ProgrammaticCard
+                    key={card.id}
+                    card={card}
+                    onSelect={setModalCard}
+                    onAddToSim={handleAddToSim}
+                    isComparing={compareIds.includes(card.id)}
+                    onToggleCompare={handleToggleCompare}
+                  />
                 ))}
               </div>
             ) : (
@@ -1035,12 +1286,19 @@ export function App() {
                       <th className="px-2.5 py-2">上半部效果</th>
                       <th className="px-2.5 py-2">下半部設置效果</th>
                       <th className="px-2.5 py-2">數值</th>
-                      <th className="px-2.5 py-2">標記</th>
+                      <th className="px-2.5 py-2">標記 / 操作</th>
                     </tr>
                   </thead>
                   <tbody>
                     {displayedCards.map((card) => (
-                      <CardListRow key={card.id} card={card} onSelect={setModalCard} />
+                      <CardListRow
+                        key={card.id}
+                        card={card}
+                        onSelect={setModalCard}
+                        onAddToSim={handleAddToSim}
+                        isComparing={compareIds.includes(card.id)}
+                        onToggleCompare={handleToggleCompare}
+                      />
                     ))}
                   </tbody>
                 </table>
@@ -1067,16 +1325,88 @@ export function App() {
           </div>
         )}
 
-        {activeTab === 'simulator' && (
-          <DrawSimulator cards={ALL_CARDS} onInspectCard={setModalCard} />
+        {simMounted && (
+          <div className={activeTab === 'simulator' ? '' : 'hidden'}>
+            <Suspense fallback={<TabFallback />}>
+              <DrawSimulator
+                cards={ALL_CARDS}
+                onInspectCard={setModalCard}
+                queuedCards={simQueue}
+                onConsumeQueuedCards={() => setSimQueue([])}
+              />
+            </Suspense>
+          </div>
         )}
 
-        {activeTab === 'reference' && <BoardReference data={BOARD_RULES} />}
+        {activeTab === 'reference' && (
+          <Suspense fallback={<TabFallback />}>
+            <BoardReference data={BOARD_RULES} />
+          </Suspense>
+        )}
 
         {activeTab === 'analytics' && (
-          <BalanceAnalytics cards={ALL_CARDS} onInspectCard={setModalCard} />
+          <Suspense fallback={<TabFallback />}>
+            <BalanceAnalytics cards={ALL_CARDS} onInspectCard={setModalCard} />
+          </Suspense>
         )}
       </main>
+
+      {/* Simulator Toast Notice */}
+      {simNotice && (
+        <div className="fixed right-4 bottom-20 z-40 rounded-xl border border-emerald-300 bg-emerald-900/95 px-4 py-2.5 text-xs font-bold text-white shadow-xl backdrop-blur-xs">
+          {simNotice}{' '}
+          <button
+            type="button"
+            onClick={() => {
+              setSimMounted(true);
+              setActiveTab('simulator');
+            }}
+            className="ml-2 underline text-amber-300"
+          >
+            前往模擬器 →
+          </button>
+        </div>
+      )}
+
+      {/* Floating Comparison Tray */}
+      {compareCards.length > 0 && (
+        <div className="fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 rounded-2xl border border-amber-400/60 bg-slate-950/95 px-3.5 py-2 text-xs text-white shadow-2xl backdrop-blur-sm">
+          <GitCompare className="h-4 w-4 shrink-0 text-amber-300" />
+          <div className="flex flex-wrap items-center gap-1.5">
+            {compareCards.map((c) => (
+              <span
+                key={c.id}
+                className="inline-flex items-center gap-1 rounded-lg bg-white/10 px-2 py-1 font-bold text-amber-100"
+              >
+                {c.card_name}
+                <button
+                  type="button"
+                  onClick={() => setCompareIds((prev) => prev.filter((id) => id !== c.id))}
+                  className="text-slate-400 hover:text-rose-400"
+                  aria-label={`移除 ${c.card_name}`}
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              </span>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => setCompareOpen(true)}
+            className="ml-1 shrink-0 rounded-lg bg-amber-400 px-3 py-1 font-extrabold text-slate-950 hover:bg-amber-300"
+          >
+            並排比較 ({compareCards.length}/3)
+          </button>
+          <button
+            type="button"
+            onClick={() => setCompareIds([])}
+            className="rounded-lg p-1 text-slate-400 hover:bg-white/10 hover:text-rose-300"
+            title="清空比較"
+          >
+            <Trash2 className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      )}
 
       {/* Footer */}
       <footer className="relative mt-12 bg-gradient-to-r from-slate-950 via-[#151b2f] to-slate-950 py-6 text-center text-xs text-slate-400">
@@ -1092,7 +1422,19 @@ export function App() {
         allCards={ALL_CARDS}
         navCards={filteredCards}
         onSelectCard={setModalCard}
+        onAddToSim={handleAddToSim}
+        isComparing={modalCard ? compareIds.includes(modalCard.id) : false}
+        onToggleCompare={handleToggleCompare}
         onClose={() => setModalCard(null)}
+      />
+
+      <CardCompareModal
+        cards={compareCards}
+        open={compareOpen}
+        onRemove={(id) => setCompareIds((prev) => prev.filter((x) => x !== id))}
+        onClear={() => setCompareIds([])}
+        onInspect={setModalCard}
+        onClose={() => setCompareOpen(false)}
       />
     </div>
   );

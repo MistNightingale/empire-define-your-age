@@ -1,6 +1,10 @@
 import React from 'react';
+import { GitCompare, Plus } from 'lucide-react';
 import type { EmpireCard } from '../types/card';
 import { HexResourceIcon, TagBadge, TriggerBadge } from './EmpireIcons';
+
+const isDeckEligible = (c: EmpireCard) =>
+  ['civil', 'military', 'wild', 'crisis', 'public'].includes(c.deck_eligibility);
 
 const FRAME_STYLES: Record<
   string,
@@ -105,8 +109,12 @@ const glowFor = (frame: string) => FRAME_GLOW[frame] || FRAME_GLOW['通用卡(�
 export const PdfVisualCard: React.FC<{
   card: EmpireCard;
   onSelect: (card: EmpireCard) => void;
-}> = ({ card, onSelect }) => {
+  onAddToSim?: (card: EmpireCard) => void;
+  isComparing?: boolean;
+  onToggleCompare?: (card: EmpireCard) => void;
+}> = ({ card, onSelect, onAddToSim, isComparing, onToggleCompare }) => {
   const st = FRAME_STYLES[card.card_frame] || FRAME_STYLES['通用卡(紫)'];
+  const simOk = Boolean(onAddToSim && isDeckEligible(card));
 
   return (
     <article
@@ -121,6 +129,43 @@ export const PdfVisualCard: React.FC<{
           loading="lazy"
           className="max-h-full max-w-full rounded-lg object-contain shadow-md transition-transform duration-300 group-hover:scale-[1.03]"
         />
+
+        {/* Quick actions top-left */}
+        {(onToggleCompare || simOk) && (
+          <div className="absolute top-2.5 left-2.5 z-10 flex items-center gap-1 opacity-90 transition-opacity group-hover:opacity-100">
+            {onToggleCompare && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onToggleCompare(card);
+                }}
+                title={isComparing ? '取消比較' : '加入並排比較（最多 3 張）'}
+                className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-bold shadow ring-1 transition ${
+                  isComparing
+                    ? 'bg-amber-400 text-slate-950 ring-amber-200'
+                    : 'bg-slate-900/85 text-slate-100 ring-white/20 hover:bg-slate-800'
+                }`}
+              >
+                <GitCompare className="h-3 w-3" />
+                {isComparing ? '已選比較' : '比較'}
+              </button>
+            )}
+            {simOk && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onAddToSim?.(card);
+                }}
+                title="加入抽牌模擬器測試牌庫"
+                className="inline-flex items-center gap-0.5 rounded-lg bg-emerald-600/90 px-2 py-1 text-[10px] font-bold text-white shadow ring-1 ring-emerald-300/40 transition hover:bg-emerald-500"
+              >
+                <Plus className="h-3 w-3" /> 模擬
+              </button>
+            )}
+          </div>
+        )}
 
         {/* Subtle status flags top-right */}
         {(card.is_expansion || card.v85_change || card.has_real_diff) && (
@@ -184,8 +229,12 @@ export const ProgrammaticCard: React.FC<{
   card: EmpireCard;
   onSelect: (card: EmpireCard) => void;
   showOriginalToggle?: boolean;
-}> = ({ card, onSelect, showOriginalToggle = true }) => {
+  onAddToSim?: (card: EmpireCard) => void;
+  isComparing?: boolean;
+  onToggleCompare?: (card: EmpireCard) => void;
+}> = ({ card, onSelect, showOriginalToggle = true, onAddToSim, isComparing, onToggleCompare }) => {
   const st = FRAME_STYLES[card.card_frame] || FRAME_STYLES['通用卡(紫)'];
+  const simOk = Boolean(onAddToSim && isDeckEligible(card));
 
   return (
     <article
@@ -291,7 +340,11 @@ export const ProgrammaticCard: React.FC<{
 
         {/* Lower Set Effect */}
         <div className="flex flex-1 flex-col gap-1 rounded-md border border-slate-200 bg-white p-2">
-          {!card.can_set ? (
+          {card.category === '完結競逐卡' ? (
+            <div className="rounded border border-purple-200 bg-purple-50 px-1.5 py-1 text-[11.5px] font-medium text-purple-950">
+              {card.set_scoring || '—'}
+            </div>
+          ) : !card.can_set ? (
             <div className="text-center text-[11px] font-semibold text-slate-400">不能設置此卡</div>
           ) : (
             <>
@@ -340,13 +393,43 @@ export const ProgrammaticCard: React.FC<{
       </div>
 
       {/* Footer */}
-      <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50 px-2.5 py-1.5 text-[11px] text-slate-500">
+      <div className="flex items-center justify-between gap-2 border-t border-slate-100 bg-slate-50 px-2.5 py-1.5 text-[11px] text-slate-500">
         <span>
           p.{card.pdf_page} ({card.slot})
         </span>
-        {showOriginalToggle && (
-          <span className="font-semibold text-blue-700 group-hover:underline">原圖對照 / 詳情 →</span>
-        )}
+        <div className="flex items-center gap-1.5">
+          {onToggleCompare && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggleCompare(card);
+              }}
+              className={`rounded px-1.5 py-0.5 text-[10px] font-bold transition ${
+                isComparing
+                  ? 'bg-amber-400 text-slate-950'
+                  : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
+              }`}
+            >
+              {isComparing ? '已比較' : '比較'}
+            </button>
+          )}
+          {simOk && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onAddToSim?.(card);
+              }}
+              className="rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] font-bold text-white hover:bg-emerald-500"
+            >
+              +模擬
+            </button>
+          )}
+          {showOriginalToggle && (
+            <span className="font-semibold text-blue-700 group-hover:underline">詳情 →</span>
+          )}
+        </div>
       </div>
     </article>
   );
@@ -355,8 +438,12 @@ export const ProgrammaticCard: React.FC<{
 export const CardListRow: React.FC<{
   card: EmpireCard;
   onSelect: (card: EmpireCard) => void;
-}> = ({ card, onSelect }) => {
+  onAddToSim?: (card: EmpireCard) => void;
+  isComparing?: boolean;
+  onToggleCompare?: (card: EmpireCard) => void;
+}> = ({ card, onSelect, onAddToSim, isComparing, onToggleCompare }) => {
   const st = FRAME_STYLES[card.card_frame] || FRAME_STYLES['通用卡(紫)'];
+  const simOk = Boolean(onAddToSim && isDeckEligible(card));
   return (
     <tr
       onClick={() => onSelect(card)}
@@ -404,7 +491,9 @@ export const CardListRow: React.FC<{
         {card.upper_effect && <div className="mt-1 line-clamp-2">{card.upper_effect}</div>}
       </td>
       <td className="max-w-sm px-2.5 py-2 text-slate-700">
-        {!card.can_set ? (
+        {card.category === '完結競逐卡' ? (
+          <div className="text-purple-800">{card.set_scoring || '—'}</div>
+        ) : !card.can_set ? (
           <span className="text-slate-400">不能設置</span>
         ) : (
           <div className="space-y-0.5">
@@ -418,7 +507,7 @@ export const CardListRow: React.FC<{
         {card.combat_stats || '—'}
       </td>
       <td className="px-2.5 py-2 whitespace-nowrap">
-        <div className="flex gap-1">
+        <div className="flex flex-wrap items-center gap-1">
           {card.v85_change && (
             <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800">
               V8.5
@@ -428,6 +517,32 @@ export const CardListRow: React.FC<{
             <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">
               差異
             </span>
+          )}
+          {onToggleCompare && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggleCompare(card);
+              }}
+              className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
+                isComparing ? 'bg-amber-400 text-slate-950' : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
+              }`}
+            >
+              {isComparing ? '已比較' : '比較'}
+            </button>
+          )}
+          {simOk && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onAddToSim?.(card);
+              }}
+              className="rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] font-bold text-white hover:bg-emerald-500"
+            >
+              +模擬
+            </button>
           )}
         </div>
       </td>

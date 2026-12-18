@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { X, Eye, Layers, AlertTriangle, Sparkles, Link2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { X, Eye, Layers, AlertTriangle, Sparkles, Link2, ChevronLeft, ChevronRight, GitCompare, Plus } from 'lucide-react';
 import type { EmpireCard } from '../types/card';
 import { ProgrammaticCard } from './ProgrammaticCard';
 import { TagIcon } from './EmpireIcons';
@@ -21,8 +21,11 @@ export const CardModal: React.FC<{
   allCards: EmpireCard[];
   navCards?: EmpireCard[];
   onSelectCard: (card: EmpireCard) => void;
+  onAddToSim?: (card: EmpireCard) => void;
+  isComparing?: boolean;
+  onToggleCompare?: (card: EmpireCard) => void;
   onClose: () => void;
-}> = ({ card, allCards, navCards, onSelectCard, onClose }) => {
+}> = ({ card, allCards, navCards, onSelectCard, onAddToSim, isComparing, onToggleCompare, onClose }) => {
   const [mobileTab, setMobileTab] = useState<'rendered' | 'original'>('original');
   const bodyRef = useRef<HTMLDivElement>(null);
 
@@ -87,17 +90,48 @@ export const CardModal: React.FC<{
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-200 bg-slate-900 px-5 py-3 text-white">
+        <div className="flex items-center justify-between gap-2 border-b border-slate-200 bg-slate-900 px-5 py-3 text-white">
           <div className="flex items-center gap-3 min-w-0">
             <span className="rounded bg-slate-700 px-2 py-0.5 font-mono text-xs text-amber-300">
               {card.id}
             </span>
-            <h2 className="truncate text-lg font-bold">{card.card_name}</h2>
+            <div className="min-w-0">
+              <h2 className="truncate text-lg font-bold leading-tight">{card.card_name}</h2>
+              {card.en_name && (
+                <div className="truncate text-[11px] font-medium text-amber-200/80">{card.en_name}</div>
+              )}
+            </div>
             <span className="hidden rounded bg-blue-600/80 px-2 py-0.5 text-xs sm:inline">
               {card.category} · PDF p.{card.pdf_page} ({card.slot})
             </span>
           </div>
           <div className="flex shrink-0 items-center gap-1.5">
+            {onToggleCompare && (
+              <button
+                type="button"
+                onClick={() => onToggleCompare(card)}
+                className={`hidden items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-bold transition sm:inline-flex ${
+                  isComparing
+                    ? 'bg-amber-400 text-slate-950'
+                    : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
+                }`}
+                title="加入或移出並排比較"
+              >
+                <GitCompare className="h-3.5 w-3.5" />
+                {isComparing ? '已比較' : '比較'}
+              </button>
+            )}
+            {onAddToSim &&
+              ['civil', 'military', 'wild', 'crisis', 'public'].includes(card.deck_eligibility) && (
+                <button
+                  type="button"
+                  onClick={() => onAddToSim(card)}
+                  className="hidden items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1.5 text-xs font-bold text-white transition hover:bg-emerald-500 sm:inline-flex"
+                  title="加入抽牌模擬器測試牌庫"
+                >
+                  <Plus className="h-3.5 w-3.5" /> 加入模擬
+                </button>
+              )}
             {navIdx >= 0 && (
               <div className="mr-1 flex items-center gap-1 rounded-lg bg-slate-800 px-1.5 py-1 text-xs">
                 <button
