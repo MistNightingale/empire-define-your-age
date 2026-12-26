@@ -34,6 +34,8 @@ export interface V85ChangeInfo {
 
 export interface EmpireCard {
   id: string;
+  canonical_id?: string;
+  oracle_en?: string;
   is_expansion: boolean;
   pdf_page: number;
   slot: string;
