@@ -206,6 +206,11 @@ export const PdfVisualCard: React.FC<{
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
             <span className="font-mono text-[10px] text-amber-300">{card.id}</span>
+            {(card.copies ?? 1) > 1 && (
+              <span className="rounded bg-emerald-700/80 px-1 py-0.5 font-mono text-[9px] font-bold text-emerald-100">
+                ×{card.copies}
+              </span>
+            )}
             <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${st.badgeBg}`}>
               {card.age_code || card.category}
             </span>
@@ -305,7 +310,7 @@ export const ProgrammaticCard: React.FC<{
             </h3>
           </div>
           <span className="shrink-0 rounded bg-black/60 px-1.5 py-0.5 font-mono text-[10px] text-slate-200">
-            {card.id}
+            {card.id}{(card.copies ?? 1) > 1 ? ` ×${card.copies}` : ''}
           </span>
         </div>
       </div>
@@ -457,7 +462,11 @@ export const CardListRow: React.FC<{
           className="h-14 w-10 rounded border border-slate-300 bg-slate-900 object-contain shadow-2xs"
         />
       </td>
-      <td className="px-2.5 py-2 font-mono text-[11px] text-slate-500 whitespace-nowrap">{card.id}</td>
+      <td className="px-2.5 py-2 font-mono text-[11px] text-slate-500 whitespace-nowrap">
+        <div className="font-bold text-slate-700">{card.id}</div>
+        {card.legacy_id && <div className="text-[9px] text-slate-400">{card.legacy_id}</div>}
+        {(card.copies ?? 1) > 1 && <div className="text-[9px] font-bold text-emerald-700">×{card.copies} 張</div>}
+      </td>
       <td className="px-2.5 py-2 whitespace-nowrap">
         <span className={`inline-block rounded px-1.5 py-0.5 text-[11px] font-bold ${st.badgeBg}`}>
           {card.category}

@@ -154,8 +154,10 @@ export const DrawSimulator: React.FC<{
             targetDeck = repInMil ? 'military' : 'civil';
           }
           if (targetDeck) {
-            const rep = insertCardApplyingReplacement(civilList, milList, mk(c), targetDeck);
-            if (rep) replacedList.push(`${c.card_name}→取代「${rep}」`);
+            for (let k = 0; k < (c.copies || 1); k++) {
+              const rep = insertCardApplyingReplacement(civilList, milList, mk(c), targetDeck);
+              if (rep) replacedList.push(`${c.card_name}→取代「${rep}」`);
+            }
           }
         }
       });
@@ -566,7 +568,16 @@ export const DrawSimulator: React.FC<{
     if (!file) return;
     try {
       const data = JSON.parse(await file.text());
-      const byId = new Map(cards.map((c) => [c.id, c]));
+      const byId = new Map<string, EmpireCard>();
+      cards.forEach((c) => {
+        byId.set(c.id, c);
+        if (c.legacy_id) {
+          c.legacy_id.split(',').forEach((part) => {
+            const p = part.trim();
+            if (p) byId.set(p, c);
+          });
+        }
+      });
       const byName = new Map(cards.map((c) => [c.card_name, c]));
       const resolveList = (arr: { id?: string; name?: string }[] = []): DeckItem[] =>
         arr

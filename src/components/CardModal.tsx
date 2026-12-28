@@ -92,12 +92,17 @@ export const CardModal: React.FC<{
         {/* Header */}
         <div className="flex items-center justify-between gap-2 border-b border-slate-200 bg-slate-900 px-5 py-3 text-white">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="rounded bg-slate-700 px-2 py-0.5 font-mono text-xs text-amber-300" title={`舊版編號：${card.id}`}>
-              {card.canonical_id || card.id}
+            <span className="rounded bg-slate-700 px-2 py-0.5 font-mono text-xs text-amber-300" title={card.legacy_id ? `舊版編號：${card.legacy_id}` : card.id}>
+              {card.id}
             </span>
-            {card.canonical_id && (
+            {card.legacy_id && (
               <span className="hidden rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-400 sm:inline">
-                {card.id}
+                舊：{card.legacy_id}
+              </span>
+            )}
+            {(card.copies ?? 1) > 1 && (
+              <span className="rounded bg-emerald-700/80 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-100">
+                ×{card.copies}
               </span>
             )}
             <div className="min-w-0">

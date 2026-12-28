@@ -634,6 +634,8 @@ export function App() {
   const exportFilteredCsv = () => {
     const headers = [
       'ID',
+      'Legacy_ID',
+      'Copies',
       'Expansion',
       'Category',
       'AgeCode',
@@ -656,6 +658,8 @@ export function App() {
     const rows = filteredCards.map((c) =>
       [
         c.id,
+        c.legacy_id || '',
+        c.copies ?? 1,
         c.is_expansion ? 'Yes' : 'No',
         c.category,
         c.age_code,
