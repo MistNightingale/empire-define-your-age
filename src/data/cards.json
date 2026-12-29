@@ -9550,9 +9550,35 @@
       "raw_text": "獲得1內政點。"
     },
     "v85_change": null,
-    "art_file": "620b87fadc35fc.webp",
-    "ref_file": "1b9859da733942.webp",
-    "search_blob": "st-c01 emp-205 起始牌 b b (w-1) 內政卡(藍) 耕種 farming 2內政 不能設置此卡 抽到時打出(+) 獲得1內政點。 獲得1內政點 不能設置此卡 無差異 draw+: gain 1 civil point. cannot be set."
+    "art_file": "60fde79f05290a.webp",
+    "ref_file": "4d19318900dd44.webp",
+    "search_blob": "st-c01 emp-205 起始牌 b b (w-1) 內政卡(藍) 耕種 farming 2內政 不能設置此卡 抽到時打出(+) 獲得1內政點。 獲得1內政點 不能設置此卡 無差異 draw+: gain 1 civil point. cannot be set.",
+    "variants": [
+      {
+        "label": "W 牌組",
+        "legacy_id": "W-1",
+        "ref_file": "4d19318900dd44.webp",
+        "art_file": "60fde79f05290a.webp"
+      },
+      {
+        "label": "X 牌組",
+        "legacy_id": "X-1",
+        "ref_file": "2daecf7ccb7d6d.webp",
+        "art_file": "737a9a2b76484f.webp"
+      },
+      {
+        "label": "Y 牌組",
+        "legacy_id": "Y-1",
+        "ref_file": "c69d666b13ae74.webp",
+        "art_file": "af1144ae5279fe.webp"
+      },
+      {
+        "label": "Z 牌組",
+        "legacy_id": "Z-1",
+        "ref_file": "99b9e8ef3f9c78.webp",
+        "art_file": "db2621ed14ffc2.webp"
+      }
+    ]
   },
   {
     "id": "ST-C02",
@@ -9612,9 +9638,35 @@
       "raw_text": "獲得2內政點。"
     },
     "v85_change": null,
-    "art_file": "a0518e969e5cdc.webp",
-    "ref_file": "3d8afc81515f08.webp",
-    "search_blob": "st-c02 emp-206 起始牌 b b (w-6) 通用卡(紫) 聚居地(耕種) settlement (farming) 4內政 或 4軍工（不可混合） 不能設置此卡 抽到時打出(+) 獲得2內政點。 獲得2內政點 不能設置此卡 無差異 draw+: gain 2 civil points. cannot be set."
+    "art_file": "ea1007e0392d3d.webp",
+    "ref_file": "49ba39027f7769.webp",
+    "search_blob": "st-c02 emp-206 起始牌 b b (w-6) 通用卡(紫) 聚居地(耕種) settlement (farming) 4內政 或 4軍工（不可混合） 不能設置此卡 抽到時打出(+) 獲得2內政點。 獲得2內政點 不能設置此卡 無差異 draw+: gain 2 civil points. cannot be set.",
+    "variants": [
+      {
+        "label": "W 牌組",
+        "legacy_id": "W-6",
+        "ref_file": "49ba39027f7769.webp",
+        "art_file": "ea1007e0392d3d.webp"
+      },
+      {
+        "label": "X 牌組",
+        "legacy_id": "X-6",
+        "ref_file": "d3edc728655e75.webp",
+        "art_file": "7d90213a0d2ebb.webp"
+      },
+      {
+        "label": "Y 牌組",
+        "legacy_id": "Y-6",
+        "ref_file": "0313754f83c15f.webp",
+        "art_file": "97d84ac6f8d7cd.webp"
+      },
+      {
+        "label": "Z 牌組",
+        "legacy_id": "Z-6",
+        "ref_file": "e07bb1060aabb1.webp",
+        "art_file": "054543195fdcc4.webp"
+      }
+    ]
   },
   {
     "id": "ST-C03",
@@ -9659,9 +9711,35 @@
     ],
     "draw_plus": null,
     "v85_change": null,
-    "art_file": "676d3d1d222823.webp",
-    "ref_file": "8e457e2b1afec2.webp",
-    "search_blob": "st-c03 emp-207 起始牌 b b (w-7) 內政卡(藍) 人文發展 humanities development 4內政 文化 副行動打出(⚡) 支付1任選點或1號令點 → 獲得1 vp。 支付1內政/軍工點或號令點,獲得1vp 每輪一次副行動：支付1任選點或1號令點 → 獲得1 vp。 支付1內政/軍工點或號令點,獲得1vp 無差異 play: pay 1 any point or 1 command point to gain 1 vp. | set: action (round): pay 1 any point or 1 command point to gain 1 vp."
+    "art_file": "f37249dfdbf164.webp",
+    "ref_file": "03a365cc4ab9a4.webp",
+    "search_blob": "st-c03 emp-207 起始牌 b b (w-7) 內政卡(藍) 人文發展 humanities development 4內政 文化 副行動打出(⚡) 支付1任選點或1號令點 → 獲得1 vp。 支付1內政/軍工點或號令點,獲得1vp 每輪一次副行動：支付1任選點或1號令點 → 獲得1 vp。 支付1內政/軍工點或號令點,獲得1vp 無差異 play: pay 1 any point or 1 command point to gain 1 vp. | set: action (round): pay 1 any point or 1 command point to gain 1 vp.",
+    "variants": [
+      {
+        "label": "W 牌組",
+        "legacy_id": "W-7",
+        "ref_file": "03a365cc4ab9a4.webp",
+        "art_file": "f37249dfdbf164.webp"
+      },
+      {
+        "label": "X 牌組",
+        "legacy_id": "X-7",
+        "ref_file": "cf68ef4161994c.webp",
+        "art_file": "614fd0ae6642ed.webp"
+      },
+      {
+        "label": "Y 牌組",
+        "legacy_id": "Y-7",
+        "ref_file": "e1eaf2723e00bb.webp",
+        "art_file": "3f9d75a6867afc.webp"
+      },
+      {
+        "label": "Z 牌組",
+        "legacy_id": "Z-7",
+        "ref_file": "3168f0bd57ed29.webp",
+        "art_file": "5228c0eb724514.webp"
+      }
+    ]
   },
   {
     "id": "ST-C04",
@@ -9706,9 +9784,35 @@
     ],
     "draw_plus": null,
     "v85_change": null,
-    "art_file": "6023e40adc2361.webp",
-    "ref_file": "cf6ca8392776a9.webp",
-    "search_blob": "st-c04 emp-208 起始牌 b b (w-9) 內政卡(藍) 出口貿易 export trade 5內政 商業 副行動打出(⚡) 2內政點 ⇄ 2軍工點 ⇄ 2號令點（轉換最多2點資源至另一種）。 轉換最多2點資源至另一種 +1貿易等級或+1儲備等級、+1號令點產出 +1貿易等級或儲備等級,+1號令點 上方符號明確列出可轉換之資源為「內政點、軍工點、號令點」（舊文僅寫「最多2點資源至另一種」）。 play: convert up to 2 points among civil points, military points, or command points into another type. | set: +1 trade level or +1 storage level, +1 command production."
+    "art_file": "e67ea166522b06.webp",
+    "ref_file": "9336ef8717cd0f.webp",
+    "search_blob": "st-c04 emp-208 起始牌 b b (w-9) 內政卡(藍) 出口貿易 export trade 5內政 商業 副行動打出(⚡) 2內政點 ⇄ 2軍工點 ⇄ 2號令點（轉換最多2點資源至另一種）。 轉換最多2點資源至另一種 +1貿易等級或+1儲備等級、+1號令點產出 +1貿易等級或儲備等級,+1號令點 上方符號明確列出可轉換之資源為「內政點、軍工點、號令點」（舊文僅寫「最多2點資源至另一種」）。 play: convert up to 2 points among civil points, military points, or command points into another type. | set: +1 trade level or +1 storage level, +1 command production.",
+    "variants": [
+      {
+        "label": "W 牌組",
+        "legacy_id": "W-9",
+        "ref_file": "9336ef8717cd0f.webp",
+        "art_file": "e67ea166522b06.webp"
+      },
+      {
+        "label": "X 牌組",
+        "legacy_id": "X-9",
+        "ref_file": "d2a3effa3a422d.webp",
+        "art_file": "8ececcee1ee3f0.webp"
+      },
+      {
+        "label": "Y 牌組",
+        "legacy_id": "Y-9",
+        "ref_file": "5e09023590ee7c.webp",
+        "art_file": "c8c393129d7c52.webp"
+      },
+      {
+        "label": "Z 牌組",
+        "legacy_id": "Z-9",
+        "ref_file": "a790b169fa82a1.webp",
+        "art_file": "7738ab66199d40.webp"
+      }
+    ]
   },
   {
     "id": "ST-C05",
@@ -9754,9 +9858,35 @@
     ],
     "draw_plus": null,
     "v85_change": null,
-    "art_file": "ee3dfbb7454003.webp",
-    "ref_file": "3d1034d52cfd38.webp",
-    "search_blob": "st-c05 emp-209 起始牌 b b (w-10) 通用卡(紫) 遷徙 migration 4內政 或 4軍工（不可混合） 文化 副行動打出(⚡) 獲得1號令點。 獲得1號令點 +1號令點產出；設置時：獲得2號令點 +1號令點 / 獲得2號令點 無差異 play: gain 1 command point. | set: +1 command production; on set: gain 2 command points."
+    "art_file": "921b3657acc129.webp",
+    "ref_file": "90b0679ecb1015.webp",
+    "search_blob": "st-c05 emp-209 起始牌 b b (w-10) 通用卡(紫) 遷徙 migration 4內政 或 4軍工（不可混合） 文化 副行動打出(⚡) 獲得1號令點。 獲得1號令點 +1號令點產出；設置時：獲得2號令點 +1號令點 / 獲得2號令點 無差異 play: gain 1 command point. | set: +1 command production; on set: gain 2 command points.",
+    "variants": [
+      {
+        "label": "W 牌組",
+        "legacy_id": "W-10",
+        "ref_file": "90b0679ecb1015.webp",
+        "art_file": "921b3657acc129.webp"
+      },
+      {
+        "label": "X 牌組",
+        "legacy_id": "X-10",
+        "ref_file": "9cd47b82cf4a6d.webp",
+        "art_file": "663a5695b66772.webp"
+      },
+      {
+        "label": "Y 牌組",
+        "legacy_id": "Y-10",
+        "ref_file": "6522faea771777.webp",
+        "art_file": "fc9de9c23cf033.webp"
+      },
+      {
+        "label": "Z 牌組",
+        "legacy_id": "Z-10",
+        "ref_file": "36b5555d984991.webp",
+        "art_file": "31a121543e8246.webp"
+      }
+    ]
   },
   {
     "id": "ST-M01",
@@ -9816,9 +9946,35 @@
       "raw_text": "獲得1軍工點。"
     },
     "v85_change": null,
-    "art_file": "ef539a68f857b3.webp",
-    "ref_file": "e7c75fa6e58c6d.webp",
-    "search_blob": "st-m01 emp-211 起始牌 b b (w-11) 軍工卡(紅) 工具製作 toolmaking 2軍工 不能設置此卡 抽到時打出(+) 獲得1軍工點。 獲得1軍工點 不能設置此卡 無差異 draw+: gain 1 military point. cannot be set."
+    "art_file": "1adf6da99f0846.webp",
+    "ref_file": "45734c08338e92.webp",
+    "search_blob": "st-m01 emp-211 起始牌 b b (w-11) 軍工卡(紅) 工具製作 toolmaking 2軍工 不能設置此卡 抽到時打出(+) 獲得1軍工點。 獲得1軍工點 不能設置此卡 無差異 draw+: gain 1 military point. cannot be set.",
+    "variants": [
+      {
+        "label": "W 牌組",
+        "legacy_id": "W-11",
+        "ref_file": "45734c08338e92.webp",
+        "art_file": "1adf6da99f0846.webp"
+      },
+      {
+        "label": "X 牌組",
+        "legacy_id": "X-11",
+        "ref_file": "dee453f4db9a52.webp",
+        "art_file": "c51494ed85f73a.webp"
+      },
+      {
+        "label": "Y 牌組",
+        "legacy_id": "Y-11",
+        "ref_file": "73734d15776fbf.webp",
+        "art_file": "f294d43fb184cf.webp"
+      },
+      {
+        "label": "Z 牌組",
+        "legacy_id": "Z-11",
+        "ref_file": "c20b9b497a569a.webp",
+        "art_file": "74be5cb5dcacb6.webp"
+      }
+    ]
   },
   {
     "id": "ST-M02",
@@ -9860,9 +10016,35 @@
     ],
     "draw_plus": null,
     "v85_change": null,
-    "art_file": "92750784a63fda.webp",
-    "ref_file": "ef8e1082c0a54f.webp",
-    "search_blob": "st-m02 emp-212 起始牌 b b (w-13) 軍工卡(紅) 防患未然 precaution / foresight 1軍工 不能設置此卡 副行動打出(⚡) 獲得1軍工點或1號令點。 獲得1軍工點或號令點 不能設置此卡 無差異 play: gain 1 military point or 1 command point. cannot be set."
+    "art_file": "5656cd93de26f1.webp",
+    "ref_file": "5edbda34edcead.webp",
+    "search_blob": "st-m02 emp-212 起始牌 b b (w-13) 軍工卡(紅) 防患未然 precaution / foresight 1軍工 不能設置此卡 副行動打出(⚡) 獲得1軍工點或1號令點。 獲得1軍工點或號令點 不能設置此卡 無差異 play: gain 1 military point or 1 command point. cannot be set.",
+    "variants": [
+      {
+        "label": "W 牌組",
+        "legacy_id": "W-13",
+        "ref_file": "5edbda34edcead.webp",
+        "art_file": "5656cd93de26f1.webp"
+      },
+      {
+        "label": "X 牌組",
+        "legacy_id": "X-13",
+        "ref_file": "89d5049e27b349.webp",
+        "art_file": "687cd46e9c5a73.webp"
+      },
+      {
+        "label": "Y 牌組",
+        "legacy_id": "Y-13",
+        "ref_file": "9fc3cb2e18a0ad.webp",
+        "art_file": "b3ca809f9a604b.webp"
+      },
+      {
+        "label": "Z 牌組",
+        "legacy_id": "Z-13",
+        "ref_file": "a5627cc00ee3ba.webp",
+        "art_file": "ad281db1ecee6e.webp"
+      }
+    ]
   },
   {
     "id": "ST-M03",
@@ -9922,9 +10104,35 @@
       "raw_text": "獲得2軍工點。"
     },
     "v85_change": null,
-    "art_file": "a85d8d208169b3.webp",
-    "ref_file": "359da3ff5b8468.webp",
-    "search_blob": "st-m03 emp-213 起始牌 b b (w-15) 通用卡(紫) 聚居地(漁獵) settlement (fishing & hunting) 4內政 或 4軍工（不可混合） 不能設置此卡 抽到時打出(+) 獲得2軍工點。 獲得2軍工點 不能設置此卡 無差異 draw+: gain 2 military points. cannot be set."
+    "art_file": "9bd0b8c870cb50.webp",
+    "ref_file": "cd186b8c36a2c9.webp",
+    "search_blob": "st-m03 emp-213 起始牌 b b (w-15) 通用卡(紫) 聚居地(漁獵) settlement (fishing & hunting) 4內政 或 4軍工（不可混合） 不能設置此卡 抽到時打出(+) 獲得2軍工點。 獲得2軍工點 不能設置此卡 無差異 draw+: gain 2 military points. cannot be set.",
+    "variants": [
+      {
+        "label": "W 牌組",
+        "legacy_id": "W-15",
+        "ref_file": "cd186b8c36a2c9.webp",
+        "art_file": "9bd0b8c870cb50.webp"
+      },
+      {
+        "label": "X 牌組",
+        "legacy_id": "X-15",
+        "ref_file": "2788dd05dd529e.webp",
+        "art_file": "bf5bc22429009b.webp"
+      },
+      {
+        "label": "Y 牌組",
+        "legacy_id": "Y-15",
+        "ref_file": "60fa70e9759de1.webp",
+        "art_file": "4b775d60be5e52.webp"
+      },
+      {
+        "label": "Z 牌組",
+        "legacy_id": "Z-15",
+        "ref_file": "314f66eb36bf6b.webp",
+        "art_file": "250f36c497e58a.webp"
+      }
+    ]
   },
   {
     "id": "ST-M04",
@@ -9970,9 +10178,35 @@
     ],
     "draw_plus": null,
     "v85_change": null,
-    "art_file": "384ebac1564261.webp",
-    "ref_file": "ee43c544d55c41.webp",
-    "search_blob": "st-m04 emp-214 起始牌 b b (w-16) 軍工卡(紅) 軍事演練 military drill 4軍工 軍略 文化 副行動打出(⚡) 橫置3個單位 → 獲得1軍工點及1 vp。 橫置3單位,然後獲得1軍工點及vp 每輪一次副行動：橫置3個單位 → 獲得1軍工點及1 vp。 橫置3單位,然後獲得1軍工點及vp 無差異 play: tap 3 units to gain 1 military point and 1 vp. | set: action (round): tap 3 units to gain 1 military point and 1 vp."
+    "art_file": "fe675e3831ab83.webp",
+    "ref_file": "b1b8753188bdb8.webp",
+    "search_blob": "st-m04 emp-214 起始牌 b b (w-16) 軍工卡(紅) 軍事演練 military drill 4軍工 軍略 文化 副行動打出(⚡) 橫置3個單位 → 獲得1軍工點及1 vp。 橫置3單位,然後獲得1軍工點及vp 每輪一次副行動：橫置3個單位 → 獲得1軍工點及1 vp。 橫置3單位,然後獲得1軍工點及vp 無差異 play: tap 3 units to gain 1 military point and 1 vp. | set: action (round): tap 3 units to gain 1 military point and 1 vp.",
+    "variants": [
+      {
+        "label": "W 牌組",
+        "legacy_id": "W-16",
+        "ref_file": "b1b8753188bdb8.webp",
+        "art_file": "fe675e3831ab83.webp"
+      },
+      {
+        "label": "X 牌組",
+        "legacy_id": "X-16",
+        "ref_file": "b0dc691269c3da.webp",
+        "art_file": "de5c9ca9767d45.webp"
+      },
+      {
+        "label": "Y 牌組",
+        "legacy_id": "Y-16",
+        "ref_file": "f07509bb3d26fa.webp",
+        "art_file": "d297514df7b3f0.webp"
+      },
+      {
+        "label": "Z 牌組",
+        "legacy_id": "Z-16",
+        "ref_file": "c193ee7a63cf70.webp",
+        "art_file": "c8d1b02744e7bb.webp"
+      }
+    ]
   },
   {
     "id": "ST-M05",
@@ -10014,9 +10248,35 @@
     ],
     "draw_plus": null,
     "v85_change": null,
-    "art_file": "ddded8b954b8ba.webp",
-    "ref_file": "4d8b884182f892.webp",
-    "search_blob": "st-m05 emp-215 起始牌 b b (w-17) 通用卡(紫) 軍事行動 military action 2內政 或 2軍工（不可混合） 不能設置此卡 戰術（戰鬥中打出） 支付1號令點 → 1個單位+2攻擊或+2防禦。 支付1號令點,在此戰鬥的1單位+2攻擊/防禦 不能設置此卡 無差異 tactics: pay 1 command point to give 1 unit +2 attack or +2 defense. cannot be set."
+    "art_file": "712ca23c1451e2.webp",
+    "ref_file": "4c0d4ae26218ec.webp",
+    "search_blob": "st-m05 emp-215 起始牌 b b (w-17) 通用卡(紫) 軍事行動 military action 2內政 或 2軍工（不可混合） 不能設置此卡 戰術（戰鬥中打出） 支付1號令點 → 1個單位+2攻擊或+2防禦。 支付1號令點,在此戰鬥的1單位+2攻擊/防禦 不能設置此卡 無差異 tactics: pay 1 command point to give 1 unit +2 attack or +2 defense. cannot be set.",
+    "variants": [
+      {
+        "label": "W 牌組",
+        "legacy_id": "W-17",
+        "ref_file": "4c0d4ae26218ec.webp",
+        "art_file": "712ca23c1451e2.webp"
+      },
+      {
+        "label": "X 牌組",
+        "legacy_id": "X-17",
+        "ref_file": "cbfe1e99a8ccaa.webp",
+        "art_file": "2fd51667533458.webp"
+      },
+      {
+        "label": "Y 牌組",
+        "legacy_id": "Y-17",
+        "ref_file": "e9050e1d9a3722.webp",
+        "art_file": "460f8182bb76bc.webp"
+      },
+      {
+        "label": "Z 牌組",
+        "legacy_id": "Z-17",
+        "ref_file": "323add552b6067.webp",
+        "art_file": "c20ffb9565164c.webp"
+      }
+    ]
   },
   {
     "id": "ST-M06",
@@ -10061,9 +10321,35 @@
     ],
     "draw_plus": null,
     "v85_change": null,
-    "art_file": "028ff4af66e075.webp",
-    "ref_file": "d9b3b48a2a0c43.webp",
-    "search_blob": "st-m06 emp-216 起始牌 b b (x-18) 軍工卡(紅) 蠻族戰士 barbarian warriors 3軍工 單位 步兵 副行動打出(⚡) 獲得1號令點。 獲得1號令點 攻擊2 / 防禦3 / 移速1 獲得1債務 無差異；佔用單位設置上限（右下角紅頭盔）。 play: gain 1 command point. | destruction: gain 1 debt."
+    "art_file": "8c5e645afc913c.webp",
+    "ref_file": "6a6e53a36ec028.webp",
+    "search_blob": "st-m06 emp-216 起始牌 b b (x-18) 軍工卡(紅) 蠻族戰士 barbarian warriors 3軍工 單位 步兵 副行動打出(⚡) 獲得1號令點。 獲得1號令點 攻擊2 / 防禦3 / 移速1 獲得1債務 無差異；佔用單位設置上限（右下角紅頭盔）。 play: gain 1 command point. | destruction: gain 1 debt.",
+    "variants": [
+      {
+        "label": "W 牌組",
+        "legacy_id": "W-18",
+        "ref_file": "6a6e53a36ec028.webp",
+        "art_file": "8c5e645afc913c.webp"
+      },
+      {
+        "label": "X 牌組",
+        "legacy_id": "X-18",
+        "ref_file": "89fb7db26cae51.webp",
+        "art_file": "0284044061d113.webp"
+      },
+      {
+        "label": "Y 牌組",
+        "legacy_id": "Y-18",
+        "ref_file": "8a002d5477cbf9.webp",
+        "art_file": "7f9c5b12959263.webp"
+      },
+      {
+        "label": "Z 牌組",
+        "legacy_id": "Z-18",
+        "ref_file": "a797af45149ffc.webp",
+        "art_file": "1838a8750e14e6.webp"
+      }
+    ]
   },
   {
     "id": "ST-M07",
@@ -10108,9 +10394,35 @@
     ],
     "draw_plus": null,
     "v85_change": null,
-    "art_file": "e37748d5b85d7c.webp",
-    "ref_file": "4174fa3aef7ecd.webp",
-    "search_blob": "st-m07 emp-217 起始牌 b b (x-19) 軍工卡(紅) 弓箭手 archer 3軍工 單位 弓兵 副行動打出(⚡) 對你任意單位相鄰的1單位造成2點非戰鬥傷害。 對你任意單位鄰近的1單位造成2傷害 攻擊3 / 防禦2 / 移速1 獲得1債務 無差異；佔用單位設置上限（右下角紅頭盔）。 play: deal 2 non-combat damage to 1 unit adjacent to any of your units. | destruction: gain 1 debt."
+    "art_file": "30e3f812bace85.webp",
+    "ref_file": "07e8620b3973f6.webp",
+    "search_blob": "st-m07 emp-217 起始牌 b b (x-19) 軍工卡(紅) 弓箭手 archer 3軍工 單位 弓兵 副行動打出(⚡) 對你任意單位相鄰的1單位造成2點非戰鬥傷害。 對你任意單位鄰近的1單位造成2傷害 攻擊3 / 防禦2 / 移速1 獲得1債務 無差異；佔用單位設置上限（右下角紅頭盔）。 play: deal 2 non-combat damage to 1 unit adjacent to any of your units. | destruction: gain 1 debt.",
+    "variants": [
+      {
+        "label": "W 牌組",
+        "legacy_id": "W-19",
+        "ref_file": "07e8620b3973f6.webp",
+        "art_file": "30e3f812bace85.webp"
+      },
+      {
+        "label": "X 牌組",
+        "legacy_id": "X-19",
+        "ref_file": "ea5be14cab9bae.webp",
+        "art_file": "618fc242e8a13f.webp"
+      },
+      {
+        "label": "Y 牌組",
+        "legacy_id": "Y-19",
+        "ref_file": "850ec60af492b1.webp",
+        "art_file": "0c87f6f0b2aee6.webp"
+      },
+      {
+        "label": "Z 牌組",
+        "legacy_id": "Z-19",
+        "ref_file": "d9ba1b5e761659.webp",
+        "art_file": "ee607aa7e667ed.webp"
+      }
+    ]
   },
   {
     "id": "ST-M08",
@@ -10173,9 +10485,35 @@
       "raw_text": "獲得1軍工點及1號令點。"
     },
     "v85_change": null,
-    "art_file": "5b17c105698e35.webp",
-    "ref_file": "21036a27fc7fa2.webp",
-    "search_blob": "st-m08 emp-218 起始牌 b b (x-20) 軍工卡(紅) 騎兵 cavalry 5軍工 單位 騎兵 抽到時打出(+) 獲得1軍工點及1號令點。 獲得1軍工點及號令點 攻擊3 / 防禦4 / 移速2 拿取1張創傷 無差異；佔用單位設置上限（右下角紅頭盔）。 draw+: gain 1 military point and 1 command point. | destruction: take 1 scar."
+    "art_file": "fef4de3e5208de.webp",
+    "ref_file": "3fb357481f1fed.webp",
+    "search_blob": "st-m08 emp-218 起始牌 b b (x-20) 軍工卡(紅) 騎兵 cavalry 5軍工 單位 騎兵 抽到時打出(+) 獲得1軍工點及1號令點。 獲得1軍工點及號令點 攻擊3 / 防禦4 / 移速2 拿取1張創傷 無差異；佔用單位設置上限（右下角紅頭盔）。 draw+: gain 1 military point and 1 command point. | destruction: take 1 scar.",
+    "variants": [
+      {
+        "label": "W 牌組",
+        "legacy_id": "W-20",
+        "ref_file": "3fb357481f1fed.webp",
+        "art_file": "fef4de3e5208de.webp"
+      },
+      {
+        "label": "X 牌組",
+        "legacy_id": "X-20",
+        "ref_file": "4f7c33dc523f5f.webp",
+        "art_file": "b0ec020096d10c.webp"
+      },
+      {
+        "label": "Y 牌組",
+        "legacy_id": "Y-20",
+        "ref_file": "882f1edb0a4b59.webp",
+        "art_file": "ea0b40b6678ff7.webp"
+      },
+      {
+        "label": "Z 牌組",
+        "legacy_id": "Z-20",
+        "ref_file": "23613519f2bd5a.webp",
+        "art_file": "f6cc28b22d543b.webp"
+      }
+    ]
   },
   {
     "id": "AA-B01",
