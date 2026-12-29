@@ -1900,8 +1900,8 @@
       "old_name": "韓信",
       "summary": "戰術效果改版：由「對1-3敵方單位造成2非戰鬥傷害」改為「棄置1軍略卡，阻擋非戰鬥傷害，1單位+3攻+3防，結算其破壞效果」"
     },
-    "art_file": "234b3f471c0525.webp",
-    "ref_file": "d114aea964ef5b.webp",
+    "art_file": "a3bfcbb6ecc185.webp",
+    "ref_file": "7188504f0a1f13.webp",
     "search_blob": "a1-r12 emp-040 時代i i_a 軍工卡(紅) 韓信 han xin 5軍工 單位 偉人 軍略 文化 戰術（戰鬥中打出） 從手牌棄置 1 張含「軍略」標誌的卡 → 在此戰鬥中阻擋敵方對你單位造成的非戰鬥傷害；你的 1 個參戰單位 +3 攻擊及 +3 防禦，並於戰鬥結束時結算其破壞懲罰。 棄置1...,然後在此戰鬥,阻擋敵方對你單位造成的非戰鬥傷害,... +1號令點產出、+1vp產出 每時代一次副行動：本輪你全部單位 +1 攻擊。 +1號令點,vp；本輪你全部單位+1攻擊 攻擊3 / 防禦5 / 移速2 拿取 2 張創傷、獲得 1 債務，並將此卡移出遊戲。 【設計確認】典故「背水一戰」：打出戰術時先承受 1 次破壞懲罰並大幅強化該單位戰力；若存活不再結算，若最終陣亡須再結算第 2 次破壞懲罰。 tactics: discard 1 strategy card from your hand to block all enemy non-combat damage to your units in this combat; 1 of your participating units gains +3 attack and +3 defense, then resolve its destruction penalty at the end of combat. | set: +1 command production, +1 vp production; action (age): all your units gain +1 attack this round. | destruction: take 2 scars, gain 1 debt, and trash this card."
   },
   {
@@ -4459,8 +4459,8 @@
     ],
     "draw_plus": null,
     "v85_change": null,
-    "art_file": "99018efc42ddda.webp",
-    "ref_file": "b44c6e21580807.webp",
+    "art_file": "f1bacbecdfb022.webp",
+    "ref_file": "67a0155a79772b.webp",
     "search_blob": "a2-r11 emp-077 時代ii ii_b 軍工卡(紅) 李世民 li shimin (emperor taizong) 7軍工 單位 偉人 軍略 文化 戰術（戰鬥中打出） 支付 10 軍工點 → 此卡突入到你戰列末位（橫置，不當作設置；若存活則永久留在場上並忽略屯兵上限），且此卡在此戰鬥中 +2 攻擊。 支付10軍工點,...(不當作設置)及此卡+2攻擊 常駐（戰鬥）：此卡進攻時 +4 攻擊，且你獲得 2 vp。 此卡進攻時+4攻擊及你獲得2vp 攻擊4 / 防禦8 / 移速2 拿取 3 張創傷、獲得 2 債務，並將此卡移出遊戲。 【設計確認】步驟 3 突入戰列時因戰術先於步驟 4 戰鬥效果，下區 +4 攻擊可同場即時生效；進攻入城仍須遵守屯兵上限，防守時則無視上限留駐。 tactics: pay 10 military points to deploy this card to the end of your battleline (tapped; not counted as set; if it survives, it remains on the field permanently and ignores stack limit), and it gains +2 attack in this combat. | set: ongoing (combat): when attacking, this card gains +4 attack and you gain 2 vp. | destruction: take 3 scars, gain 2 debt, and trash this card."
   },
   {
@@ -13558,8 +13558,8 @@
       "raw_text": "獲得1內政點、1軍工點及1號令點。"
     },
     "v85_change": null,
-    "art_file": "b89825bfb4d5df.webp",
-    "ref_file": "6cbe82ec2156f1.webp",
+    "art_file": "f00f23384f5b48.webp",
+    "ref_file": "d67b51eb18ea31.webp",
     "search_blob": "civ-bab-02 emp-270 文明專屬卡 i_f 通用卡(紫) 新巴比倫帝國 西帕爾 sippar 5內政 或 5軍工（不可混合） 所屬文明：新巴比倫帝國；不可與其他城市設於同一地形（每地形限 1 座城市）；可設置：單位 建築 城市 商業 軍略 抽到時打出(+) 獲得1內政點、1軍工點及1號令點。 獲得1內政點,軍工點,及1號令點 +1軍工點產出 常駐：設置商業/軍略時：獲得1軍工點。 +1軍工點；設置農業/科技:獲得1軍工點 攻擊2 / 防禦6 / 屯兵上限+3 / 可設置：單位 攻陷：偷取6vp / 夷平：偷取6vp 【重要差異】右下常駐效果符號為「設置 商業(金幣)/軍略(黑盾劍)：獲得1軍工點」，而舊文字誤植為「設置農業/科技:獲得1軍工點」，以符號為準。 draw+: gain 1 civil point, 1 military point, and 1 command point. | set: 1 city per terrain; can set: unit. +1 military point production. ongoing: when you set a commerce or strategy card, gain 1 military point. | seize: steal 6 vp / raze all: steal 6 vp"
   },
   {
@@ -13654,8 +13654,8 @@
     ],
     "draw_plus": null,
     "v85_change": null,
-    "art_file": "385277804a78b0.webp",
-    "ref_file": "cf9485a4b3a5e7.webp",
+    "art_file": "aebde3675f0c92.webp",
+    "ref_file": "0ab883395dd774.webp",
     "search_blob": "civ-byz-01 emp-274 文明專屬卡 ii_f 通用卡(紫) 拜占庭帝國 《民法大全》 corpus juris civilis 7內政 或 7軍工（不可混合） 所屬文明：拜占庭帝國 文化 文化 副行動打出(⚡) 從手牌最多將2卡移出遊戲，獲得其費用，設置此卡（移除紫色卡可以選擇獲得內政/軍工點）。 從手牌最多移除2卡,獲得其費用,設置此卡 (移除紫色卡可以選擇獲得內政/軍工點) +3vp產出、+1貿易等級 常駐：戰術生效時：獲得2內政點及1vp。 +3vp,+1儲備等級；戰術生效:獲得2內政點及1vp 【重要差異】左下產出符號為「+3vp、+1貿易等級（雙向箭頭）」，舊文字誤寫為「+3vp,+1儲備等級」，以符號為準。 play: trash up to 2 cards from hand, gain their cost, and set this card (for purple cards, choose civil or military points). | set: +3 vp production, +1 trade level. ongoing: when a tactics card resolves, gain 2 civil points and 1 vp."
   },
   {
@@ -13704,8 +13704,8 @@
     ],
     "draw_plus": null,
     "v85_change": null,
-    "art_file": "9af469e58cb8ae.webp",
-    "ref_file": "87c399f4ee9c58.webp",
+    "art_file": "acb0149275c107.webp",
+    "ref_file": "84079419cff269.webp",
     "search_blob": "civ-byz-02 emp-273 文明專屬卡 ii_f 通用卡(紫) 拜占庭帝國 塞薩洛尼基 thessaloniki 7內政 或 7軍工（不可混合） 所屬文明：拜占庭帝國；不可與其他城市設於同一地形（每地形限 1 座城市）；可設置：單位 建築 城市 軍略 文化 每輪一次副行動：從手牌棄置1張含「軍略」標誌的卡，然後獲得4軍工點及4vp；常駐：你+2常駐防禦力。 棄置1軍略,然後獲得4軍工點及vp；你+2常駐防禦力 攻擊3 / 防禦8 / 屯兵上限+4 / 可設置：單位 攻陷：偷取8vp / 夷平：偷取8vp 符號明確顯示獲得「4vp」，舊文字漏印數字僅寫「及vp」；左下動作為「方塊↓」（每輪一次副行動）。 set: 1 city per terrain; can set: unit. action (round): discard 1 card with a strategy tag from hand, then gain 4 military points and 4 vp. ongoing: +2 defense. | seize: steal 8 vp / raze all: steal 8 vp"
   },
   {
@@ -13802,8 +13802,8 @@
     ],
     "draw_plus": null,
     "v85_change": null,
-    "art_file": "9249cd5c81f8e8.webp",
-    "ref_file": "9ed633f578f319.webp",
+    "art_file": "e58636711ff1f2.webp",
+    "ref_file": "41432e9841a54d.webp",
     "search_blob": "civ-khm-01 emp-346 文明專屬卡 ii_f 軍工卡(紅) 高棉帝國 高棉戰象 khmer war elephant 8軍工 高棉帝國專屬卡 單位 弓兵 騎兵 戰術（戰鬥中打出） 重排敵方戰列（建築群位置不變），且你在此戰鬥中 +4 防禦。 調亂敵方戰列(建築位置不變),你在此戰鬥+4防禦 常駐（戰鬥）：在或相鄰樹林時，此卡 +2 攻擊；每輪一次副行動：對相鄰此卡的1單位造成3非戰鬥傷害。 在或鄰近樹林:此卡+2攻擊｜對鄰近此卡的1單位造成3傷害 攻4 防8 移速1 拿取3張創傷、獲得2債務 【設計確認】右下「對鄰近1單位造成3傷」圖示為每輪一次副行動（action round），非設置時立即觸發。 tactics: reorder the enemy battleline (building group position unchanged), and gain +4 defense in this combat. | set: action (round): deal 3 non-combat damage to 1 unit adjacent to this unit. ongoing (combat): while in or adjacent to woods, this unit gains +2 attack. | destruction: take 3 scars and gain 2 debt."
   },
   {
@@ -13937,8 +13937,8 @@
       "raw_text": "獲得4VP。"
     },
     "v85_change": null,
-    "art_file": "b2f1b4da1151dc.webp",
-    "ref_file": "4eb6c1997592ca.webp",
+    "art_file": "be02baa0cac40a.webp",
+    "ref_file": "294167b3a900f5.webp",
     "search_blob": "civ-khm-03 emp-345 文明專屬卡 ii_f 通用卡(紫) 高棉帝國 寺塔 temple mountain 7內政 或 7軍工（不可混合） 高棉帝國專屬卡 建築 文化 文化 抽到時打出(+) 獲得4vp。 獲得4vp 產出提升：每1奇觀：+3vp產出。 每1奇觀:+3vp 攻0 防2 屯兵上限+1 夷平：偷取8vp 無差異 draw+: gain 4 vp. | set: +3 vp production per wonder. | raze all: steal 8 vp"
   },
   {
@@ -13986,8 +13986,8 @@
       "old_name": "—",
       "summary": "V8.5V2 新增高棉帝國專屬地形（高地）"
     },
-    "art_file": "fde0974ec7e31d.webp",
-    "ref_file": "c888ad4dcc132b.webp",
+    "art_file": "2628a6c2213e26.webp",
+    "ref_file": "1c47ed7d18cb66.webp",
     "search_blob": "civ-khm-t1 emp-463 文明專屬地形 地形 高棉帝國 樹林 woods 高棉帝國專屬地形；屯兵上限+1；可設置上限：2建築 +1內政點產出 +1內政點 屯兵上限+1 / 可設置：2建築 【v8.5v2 印刷勘誤｜設計確認】pdf p.52 誤植赫梯專屬地形《高地》；設計原案為高棉專屬地形《樹林》（數值同普通樹林：+1內政點產出、屯兵上限+1、可設置2建築）。 exclusive terrain (khmer empire) | stack limit +1, can set: 2 buildings | set: +1 civil point production"
   },
   {
@@ -14086,8 +14086,8 @@
       "old_name": "奇觀之域",
       "summary": "修正錯植卡：原 V8.5 p.38（V8.0.1 p.39）r2_c3 誤植為秦帝國《奇觀之域》，依 V7.5 p.37 替換還原為托勒密帝國《克麗奧佩特拉的同盟》"
     },
-    "art_file": "3139ab9a453fe3.webp",
-    "ref_file": "225757ab92e8d8.webp",
+    "art_file": "9b6990f9366e45.webp",
+    "ref_file": "d1c5b0c23b9ff7.webp",
     "search_blob": "civ-pto-01 emp-265 文明專屬卡 i_f 通用卡(紫) 托勒密帝國 克麗奧佩特拉的同盟 cleopatra's alliance 5內政 或 5軍工（不可混合） 所屬文明：托勒密帝國；不能設置此卡 軍略 副行動打出(⚡) 給予1名尚未跳過的其他玩家1張手牌，然後你與該玩家各獲得2內政點。 給1尚未跳過的其他玩家1手牌,然後你倆獲得2內政點 不能設置此卡 無差異（v8.5 pdf 第38頁 r2_c3 原誤植為秦帝國《奇觀之域》，依 v7.5 第37頁還原為托勒密帝國《克麗奧佩特拉的同盟》） play: cannot be set. give 1 hand card to another player who has not passed, then you and that player each gain 2 civil points."
   },
   {
@@ -14438,8 +14438,8 @@
       "raw_text": "獲得2內政點及1號令點。"
     },
     "v85_change": null,
-    "art_file": "a435fb33f31412.webp",
-    "ref_file": "e667b8a0c1b8e8.webp",
+    "art_file": "e1bda61cc4c41c.webp",
+    "ref_file": "eeb3657dbc1e4b.webp",
     "search_blob": "civ-rom-01 emp-267 文明專屬卡 i_f 通用卡(紫) 羅馬帝國 安條克 antioch 5內政 或 5軍工（不可混合） 所屬文明：羅馬帝國；不可與其他城市設於同一地形（每地形限 1 座城市）；可設置：單位 建築 城市 商業 文化 抽到時打出(+) 獲得2內政點及1號令點。 獲得2內政點及1號令點 +1貿易等級 常駐：設置或攻陷（商業+建築）或（農業+建築）時：+1內政點產出。 +1貿易等級；設置/攻陷(商業+建築)/(農業+建築):+1內政點收入 攻擊2 / 防禦6 / 屯兵上限+3 / 可設置：單位 攻陷：偷取6vp / 夷平：偷取6vp 無差異 draw+: gain 2 civil points and 1 command point. | set: 1 city per terrain; can set: unit. +1 trade level. ongoing: when you set or seize a card with (commerce and building) or (agriculture and building), +1 civil point production. | seize: steal 6 vp / raze all: steal 6 vp"
   },
   {
@@ -14553,8 +14553,8 @@
     ],
     "draw_plus": null,
     "v85_change": null,
-    "art_file": "8a28adc879c72b.webp",
-    "ref_file": "47323edd2b7c09.webp",
+    "art_file": "3dffc5e7bb070b.webp",
+    "ref_file": "020064608ee445.webp",
     "search_blob": "civ-spa-00 emp-365 文明 文明 斯巴達 斯巴達 sparta (civilization) 領袖：列奧尼達一世；年代：公元前 550-371；首都：斯巴達；難度：1星(★)；起始地形配置（左至右）：綠山脈地形(地形-i)、首都位置；可設置上限：單位、1建築、不可設置奇觀 建築 城市 軍略 +1軍工點產出 常駐：設置單位：獲得2vp。 +1軍工點｜設置單位:獲得2vp 攻4 防10 屯兵上限+5 攻陷：偷取15vp；撤退 無差異 +1 military point production. | ongoing: when you set a unit, gain 2 vp. | sack: steal 15 vp"
   },
   {
@@ -14601,8 +14601,8 @@
     ],
     "draw_plus": null,
     "v85_change": null,
-    "art_file": "a47186365230c9.webp",
-    "ref_file": "4f3a077073d74f.webp",
+    "art_file": "149cdf3a1bdf90.webp",
+    "ref_file": "60a1e79445a1f6.webp",
     "search_blob": "civ-spa-01 emp-368, emp-369 文明專屬卡 i_f 內政卡(藍) 斯巴達 斯巴達式教育 agoge 4內政 斯巴達專屬卡；取代2張起始牌《人文發展》（共2張同名卡，pdf漏印x2標記） 軍略 文化 副行動打出(⚡)；特殊提示(!)：取代人文發展 支付1vp → 獲得1軍工點或1號令點。 取代人文發展｜支付1vp,然後獲得1軍工點或號令點 -1vp產出 → +1軍工點產出、+1號令點產出 -1vp,然後+1軍工點及號令點 無差異（斯巴達實際包含2張同名《斯巴達式教育》，pdf漏印x2標記） play: replaces humanities development. pay 1 vp to gain 1 military point or 1 command point. | set: -1 vp production, +1 military point production, +1 command point production."
   },
   {
@@ -14670,8 +14670,8 @@
       "raw_text": "獲得2軍工點及2號令點。"
     },
     "v85_change": null,
-    "art_file": "689edf180e0a27.webp",
-    "ref_file": "66a58eefff7669.webp",
+    "art_file": "d5d51c3de1ece4.webp",
+    "ref_file": "d3149d146cf5ce.webp",
     "search_blob": "civ-spa-02 emp-367 文明專屬卡 i_f 軍工卡(紅) 斯巴達 列奧尼達一世 leonidas i 5軍工 斯巴達專屬卡 單位 偉人 軍略 文化 抽到時打出(+) 獲得2軍工點及2號令點。 獲得2軍工點及號令點 +1軍工點產出、+1號令點產出 常駐：破壞敵方單位：獲得2vp（每單位）。 +1軍工點,號令點｜破壞單位:獲得2vp(每單位) 攻4 防6 移速1 拿取2張創傷、獲得1債務及將此卡移出遊戲 【設計確認】打出符號明確為2號令點；破壞單位加分效果僅限敵方單位。 draw+: gain 2 military points and 2 command points. | set: +1 military point production, +1 command point production. ongoing: gain 2 vp per enemy unit destroyed. | destruction: take 2 scars, gain 1 debt, and trash this card."
   },
   {
@@ -14718,8 +14718,8 @@
     ],
     "draw_plus": null,
     "v85_change": null,
-    "art_file": "dc4c7f68338833.webp",
-    "ref_file": "836d9991fe1790.webp",
+    "art_file": "e51eb6333a8b44.webp",
+    "ref_file": "1c3e03158fdb82.webp",
     "search_blob": "civ-spa-03 emp-366 文明專屬卡 i_f 軍工卡(紅) 斯巴達 斯巴達重裝方陣 spartan hoplite phalanx 5軍工 斯巴達專屬卡 單位 步兵 戰術（戰鬥中打出） 消除前 1 個戰術效果 → 1 個參戰單位在此戰鬥中 +2 攻擊。 消除前一個任何玩家的戰術效果,然後在此戰鬥,1單位+2攻擊 常駐（戰鬥）：你的全部步兵 +1 攻擊。 你的近戰兵+1攻擊 攻3 防5 移速1 獲得4vp 無差異（舊文「近戰兵」即符號之「步兵(劍)」；破壞圖示為獲得4vp） tactics: cancel the immediately preceding tactic, then 1 participating unit gains +2 attack in this combat. | set: ongoing (combat): all your infantry gain +1 attack. | destruction: gain 4 vp."
   },
   {
@@ -15042,8 +15042,8 @@
       "old_name": "赫梯戰車",
       "summary": "修正錯植卡：原 V8.5 p.43（V8.0.1 p.44）r1_c3 誤植為《赫梯戰車》，依 V7.5 p.42 替換還原為雅典城邦《雅典學派》"
     },
-    "art_file": "bfc0a224254f9d.webp",
-    "ref_file": "814c42d8dcfdd5.webp",
+    "art_file": "4b72fa8d4e79b4.webp",
+    "ref_file": "118126ac466952.webp",
     "search_blob": "civ-ath-02 emp-296 文明專屬卡 i_f 通用卡(紫) 雅典城邦 雅典學派 school of athens 6內政 或 6軍工（不可混合） 所屬文明：雅典城邦 文化 文化 文化 副行動打出(⚡) 獲得2內政點，或以費用-3及忽略超前費用拿取1張偉人。 獲得2內政點 -或- 以-3費用及忽略超前費用拿取1偉人 +2內政點產出、+1vp產出 每時代一次副行動：設置1位偉人 → +1任選點產出及將1張卡移出遊戲。 +2內政點,+1vp；設置1偉人,然後+1內政/軍工點收入及移除1卡 無差異（右下舊文字「+1內政/軍工點收入」對應符號「+1任選點產出(綠↑+紫六邊形1)」；v8.5 pdf 第43頁 r1_c3 原誤植為《赫梯戰車》，依 v7.5 第42頁還原為雅典城邦《雅典學派》） play: gain 2 civil points, or take 1 great person at -3 cost and ignoring advance cost. | set: +2 civil point production, +1 vp production. action (age): set 1 great person to gain +1 wild point production and trash 1 card."
   },
   {
@@ -15260,7 +15260,7 @@
     "card_frame": "軍工卡(紅)",
     "deck_eligibility": "military",
     "affiliation": "高句麗王國",
-    "card_name": "高麗重騎",
+    "card_name": "高句麗重騎",
     "en_name": "Goguryeo Gaema Musa Heavy Cavalry",
     "cost": "8軍工",
     "cost_num": 8,
@@ -15296,9 +15296,9 @@
       "old_name": "—",
       "summary": "新增文明與專屬卡"
     },
-    "art_file": "baec5c8f9c38d8.webp",
-    "ref_file": "569d8a03c2fd78.webp",
-    "search_blob": "civ-gog-03 emp-377 文明專屬卡 ii_f 軍工卡(紅) 高句麗王國 高麗重騎 goguryeo gaema musa heavy cavalry 8軍工 高句麗王國專屬卡 單位 騎兵 文化 戰術（戰鬥中打出） 1單位或你在此戰鬥+4防禦，+1vp產出。 1單位/你在此戰鬥+4防禦,+1vp收入 常駐：攻堅戰：此卡+2防禦，+1vp產出。 攻堅戰:此卡+2防禦,+1vp收入 攻6 防6 移速2 拿取2張創傷、獲得2債務 無差異 attack 6, defense 6, speed 2 | tactics: 1 unit or you gets +4 defense in this combat, and gain +1 vp production. | set: ongoing (combat): during a siege battle (against a building group), this card gets +2 defense and you gain +1 vp production. | destruction: take 2 scars and gain 2 debt."
+    "art_file": "ea7e554c928426.webp",
+    "ref_file": "18c1338e03806c.webp",
+    "search_blob": "civ-gog-03 emp-377 文明專屬卡 ii_f 軍工卡(紅) 高句麗王國 高麗重騎 goguryeo gaema musa heavy cavalry 8軍工 高句麗王國專屬卡 單位 騎兵 文化 戰術（戰鬥中打出） 1單位或你在此戰鬥+4防禦，+1vp產出。 1單位/你在此戰鬥+4防禦,+1vp收入 常駐：攻堅戰：此卡+2防禦，+1vp產出。 攻堅戰:此卡+2防禦,+1vp收入 攻6 防6 移速2 拿取2張創傷、獲得2債務 無差異 attack 6, defense 6, speed 2 | tactics: 1 unit or you gets +4 defense in this combat, and gain +1 vp production. | set: ongoing (combat): during a siege battle (against a building group), this card gets +2 defense and you gain +1 vp production. | destruction: take 2 scars and gain 2 debt. 高句麗重騎"
   },
   {
     "id": "CIV-GOG-T1",
@@ -15868,8 +15868,8 @@
     ],
     "draw_plus": null,
     "v85_change": null,
-    "art_file": "a0564daa09c8a9.webp",
-    "ref_file": "4552a75fbba266.webp",
+    "art_file": "d48a317239e34e.webp",
+    "ref_file": "42bb669f26eef7.webp",
     "search_blob": "civ-lac-00 emp-291 文明 文明 雒越義軍 雒越義軍 lạc việt uprising 領袖：徵氏姊妹；年代：公元後40-43；首都：麓冷；起始地形（左至右）：[紅箭頭(首都), 專屬地形《樹林》]（左側直接緊鄰城邦，無左側地形-i）；難度：2星；可設置：單位；2建築（不可設置奇觀） 建築 城市 軍略 +1軍工點產出 常駐：你在樹林的單位能調遣至任一地形-ii的相鄰位置；你在地形-ii的單位能調遣至任一樹林的相鄰位置。 +1軍工點；你在樹林的單位能調遣至任一地形-ii的相鄰位置; 你在地形-ii的單位能調遣至任一樹林的相鄰位置 攻擊4 / 防禦12 / 屯兵上限+5 / 可設置：單位；2建築（不可設置奇觀） 攻陷：偷取15vp；撤退 無差異 setup: no left terrain-i; starts with exclusive terrain woods on right. | +1 military point production. | ongoing: your units in woods may activate to any space adjacent to any terrain-ii; your units in terrain-ii may activate to any space adjacent to any woods. | sack: steal 15 vp"
   },
   {
@@ -15934,8 +15934,8 @@
       "raw_text": "獲得2軍工點及抽1張軍工卡。"
     },
     "v85_change": null,
-    "art_file": "c2f12fbb695ab2.webp",
-    "ref_file": "593f38645af4f7.webp",
+    "art_file": "6db267e67e34f3.webp",
+    "ref_file": "c0796516adce0e.webp",
     "search_blob": "civ-lac-01 emp-292 文明專屬卡 i_f 軍工卡(紅) 雒越義軍 抗漢起義 anti-han uprising 5軍工 所屬文明：雒越義軍 軍略 抽到時打出(+) 獲得2軍工點及抽1張軍工卡。 獲得2軍工點及抽1軍工卡 +2軍工點產出、+2號令點產出 常駐：每回首次拿取創傷時：重置最多2個單位。 +2軍工點,號令點；每回首次拿取創傷: 重置最多2單位 左下產出符號明確顯示「+2軍工點、+2號令點」（黑兵內含數字2），舊文字簡寫為「+2軍工點,號令點」。 draw+: gain 2 military points and draw 1 military card. | set: +2 military point production, +2 command point production. ongoing: first time each turn you take a scar, untap up to 2 units."
   },
   {
@@ -15982,8 +15982,8 @@
     ],
     "draw_plus": null,
     "v85_change": null,
-    "art_file": "68fef28632c29f.webp",
-    "ref_file": "62e0828b465f0e.webp",
+    "art_file": "e9cbb52fba9f8a.webp",
+    "ref_file": "61b26e619fc83b.webp",
     "search_blob": "civ-lac-02 emp-293 文明專屬卡 i_f 軍工卡(紅) 雒越義軍 徵氏戰象 trung sisters war elephants 6軍工 所屬文明：雒越義軍 單位 騎兵 戰術（戰鬥中打出） 重排敵方戰列（建築群位置不變），且你在此戰鬥中 +3 攻擊。 調亂敵方戰列(建築位置不變),你在此戰鬥+3攻擊 常駐（戰鬥）：在或相鄰樹林時，此卡 +2 攻擊。常駐：從時代 ii 開始，此卡 +1 移速。 在或鄰近樹林: 此卡+2攻擊；從時代ii開始: 此卡+1移速 攻擊5 / 防禦6 / 移速1 / 單位類別：單位(騎兵) 拿取3張創傷、獲得2債務 無差異 tactics: reorder the enemy battleline (building group position unchanged), and gain +3 attack in this combat. | set: ongoing (combat): while in or adjacent to woods, this unit gains +2 attack. ongoing: starting in age ii, this unit gains +1 speed. | destruction: take 3 scars and gain 2 debt."
   },
   {
@@ -16180,8 +16180,8 @@
     ],
     "draw_plus": null,
     "v85_change": null,
-    "art_file": "a76d0b72bd2a66.webp",
-    "ref_file": "07f0d039dad8e4.webp",
+    "art_file": "45b0248306d808.webp",
+    "ref_file": "7b487395a6ea1e.webp",
     "search_blob": "civ-mac-02 emp-277 文明專屬卡 i_f 軍工卡(紅) 馬其頓帝國 馬其頓方陣 macedonian phalanx 4軍工 所屬文明：馬其頓帝國 單位 步兵 副行動打出(⚡) 本回合1個單位+2攻擊。 本回1單位+2攻擊 常駐：所在戰鬥隊列單位數多於敵方：此卡+2攻擊。 此卡所在戰鬥隊列單位數多於敵方:此卡+2攻擊 攻擊2 / 防禦5 / 移速1 / 單位類別：單位(步兵) 拿取1張創傷 無差異 play: 1 unit gains +2 attack this turn. | set: ongoing (combat): if your battleline has more units than the enemy battleline, this unit gains +2 attack. | destruction: take 1 scar."
   },
   {
@@ -16560,8 +16560,8 @@
     ],
     "draw_plus": null,
     "v85_change": null,
-    "art_file": "7f81be776cc451.webp",
-    "ref_file": "c3808cdfba556e.webp",
+    "art_file": "4fc7f7bb7dd863.webp",
+    "ref_file": "c7317395e94910.webp",
     "search_blob": "civ-nab-01 emp-373 文明專屬卡 i_f 內政卡(藍) 納巴泰王國 香料及乳香之路 incense route 5內政 納巴泰王國專屬卡 商業 貿易品 文化 副行動打出(⚡) 以-3任選點支付並拿取1貿易品或商業卡。 以-3費用支付並拿取1貿易品或商業 常駐：設置貿易品：+1貿易等級，將1卡移出遊戲。 遊戲結束：每1貿易品：獲得2vp。 設置貿易品:+1貿易等級,移除1卡｜每貿易品:獲得2vp 無差異（減費符號為紫六邊形「-3任選點」） play: pay for and take 1 trade good or commerce card with 3 fewer wild points. | set: ongoing: when you set a trade good, gain +1 trade level and trash 1 card. endgame: gain 2 vp per trade good."
   },
   {
@@ -16999,8 +16999,8 @@
       "old_name": "—",
       "summary": "版面槽位由r2_c3移至r2_c4；下左改為[⚡][↑]永久產出(+1號令點收入)；下右由設置立即效果(↓)改為每輪一次副行動(方塊↓)，目標限定其他玩家的1單位"
     },
-    "art_file": "0146e2d63da357.webp",
-    "ref_file": "c4b836ffb2cee6.webp",
+    "art_file": "7e24a99794ffca.webp",
+    "ref_file": "e39b3cd22da0f0.webp",
     "search_blob": "civ-scy-02 emp-307 文明專屬卡 i_f 軍工卡(紅) 斯基泰人 塞迦騎射手 saka horse archer 6軍工 所屬文明：斯基泰人 單位 騎兵 弓兵 副行動打出(⚡) 獲得2號令點，可對與你任意單位相鄰的1個單位造成2點非戰鬥傷害。 獲得2號令點,可對你任意單位鄰近的1單位造成2傷害 設置時永久產出提升：+1號令點產出（日後即使此卡被破壞亦不扣除該產出） 每輪一次副行動：對相鄰此卡其他玩家的1個單位造成2點非戰鬥傷害。 +1號令點收入；對鄰近此卡其他玩家的1單位造成2傷害 攻擊3 / 防禦6 / 移速2 / 單位類別：單位(騎兵、弓兵) 拿取2張創傷、獲得1債務 下左改為[⚡][↑]永久產出圖示；下右改為每輪一次副行動(方塊↓)。 play: gain 2 command points; you may deal 2 non-combat damage to 1 unit adjacent to any of your units. | set: permanent +1 command point production (kept even if this card is destroyed). action (round): deal 2 non-combat damage to 1 enemy unit adjacent to this unit. | destruction: take 2 scars and gain 1 debt."
   },
   {
@@ -17262,8 +17262,8 @@
       "old_name": "阿拔斯哈里發國",
       "summary": "領袖由哈倫・拉希德改為馬蒙；標誌移除「商業」；下左新增「+1任選點產出」；時代計分改為「最多科技或勝利標誌：+2任選點產出、+1VP產出」"
     },
-    "art_file": "b3c135086c30fd.webp",
-    "ref_file": "ec19a6d9f7814f.webp",
+    "art_file": "13d70126a0fb00.webp",
+    "ref_file": "fe627e5f7f590a.webp",
     "search_blob": "civ-abb-00 emp-315 文明 文明 阿拔斯哈里發國 阿拔斯哈里發國 abbasid caliphate 領袖：馬蒙；年代：公元後 750-1258；首都：巴格達；難度：3星(★★★)；起始地形配置（左至右）：綠山脈地形(地形-i)、首都位置、綠山脈地形(地形-i)、綠山脈地形(地形-i)；可設置上限：單位、1建築、不可設置奇觀 建築 城市 科技 +1任選點產出 時代結束：最多科技或勝利標誌：產出提升+2任選點產出、+1vp產出。 +1內政/軍工點｜最多科技或勝利標誌:+2內政/軍工點,+1vp收入 攻4 防10 屯兵上限+5 攻陷：偷取15vp；撤退 符號使用紫六邊形「任選點(點在右)」對應舊文「內政/軍工點」。 +1 wild point production. | end of age: if you have the most science tags or winning tags, gain +2 wild point production and +1 vp production. | sack: steal 15 vp"
   },
   {
@@ -17317,8 +17317,8 @@
       "old_name": "巴士拉",
       "summary": "時代結束計分配合阿拔斯重製，改為「最多科技或勝利標誌：+2任選點產出、+1VP產出」"
     },
-    "art_file": "85bcd97f241b9a.webp",
-    "ref_file": "54877e99cdd155.webp",
+    "art_file": "55a37ed6a761bd.webp",
+    "ref_file": "95597e8385b1c9.webp",
     "search_blob": "civ-abb-01 emp-317 文明專屬卡 ii_f 通用卡(紫) 阿拔斯哈里發國 巴士拉 basra 7內政 或 7軍工（不可混合） 阿拔斯哈里發國專屬卡；不可與其他城市設於同一地形（每地形限 1 座城市）；可設置上限：單位 建築 城市 商業 文化 每時代一次副行動：檢視5張時代iii的發展卡，將其中1卡加入手牌（不視為拿取；檢索完成後將剩餘牌放回並洗牌）。 時代結束：最多科技或勝利標誌：產出提升+2任選點產出、+1vp產出。 檢視5張時代iii的發展卡,將其中1卡加入手牌(檢索並完成後放回剩餘的並洗牌)｜最多科技或勝利標誌:+2內政/軍工點,+1vp收入 攻3 防8 屯兵上限+3 攻陷：偷取8vp；夷平：偷取8vp 無打出效果；符號使用紫六邊形「任選點(點在右)」對應舊文「內政/軍工點」。 set: 1 city per terrain; can set: unit. action (age): look at 5 age iii cards and add 1 to hand (does not count as a take; return the rest and shuffle). end of age: if you have the most science tags or winning tags, gain +2 wild point production and +1 vp production. | seize: steal 8 vp / raze all: steal 8 vp"
   },
   {
@@ -17407,8 +17407,8 @@
       "old_name": "伊斯蘭黃金時代",
       "summary": "卡名新增「/ 大翻譯運動」；費用由6升至8；標誌新增「科技」；下左常駐改為每輪首次設置科技+1任選點與+1VP產出；下右計分改為8+科技得8VP"
     },
-    "art_file": "7f38be38fc36de.webp",
-    "ref_file": "952808f17d2f9b.webp",
+    "art_file": "c28fb747aa5c23.webp",
+    "ref_file": "2b41b19c8f561c.webp",
     "search_blob": "civ-abb-02 emp-316 文明專屬卡 ii_f 通用卡(紫) 阿拔斯哈里發國 伊斯蘭黃金時代 / 大翻譯運動 islamic golden age / translation movement 8內政 或 8軍工（不可混合） 阿拔斯哈里發國專屬卡 科技 文化 文化 抽到時打出(+) 產出提升：+1任選點產出、+1vp產出。 +1內政/軍工點,vp收入 常駐：每輪首次設置科技：產出提升+1任選點產出、+1vp產出。 遊戲結束：8或以上科技：獲得8vp。 每輪首次設置科技:+1內政/軍工點,vp收入｜8或以上科技:8vp 符號使用紫六邊形「任選點(點在右)」對應舊文「內政/軍工點」。 draw+: gain +1 wild point production and +1 vp production. | set: ongoing: first time each round you set a science card, gain +1 wild point production and +1 vp production. endgame: if you have 8 or more science tags, gain 8 vp."
   },
   {
@@ -17525,8 +17525,8 @@
       "raw_text": "獲得4VP。"
     },
     "v85_change": null,
-    "art_file": "affecefc0a724b.webp",
-    "ref_file": "b4b9961692bdb9.webp",
+    "art_file": "e6a89389ecd270.webp",
+    "ref_file": "ed9adf95910221.webp",
     "search_blob": "civ-asu-01 emp-364 文明專屬卡 ii_f 通用卡(紫) 飛鳥日本 法隆寺 horyu-ji temple 7內政 或 7軍工（不可混合） 飛鳥日本專屬卡 建築 文化 文化 抽到時打出(+) 獲得4vp。 獲得4vp +4vp產出 時代結束：複製1名其他玩家卡上的計分效果（即使是遊戲完結的計分效果都會馬上計分）。 +4vp｜複製1其他玩家卡上的計分效果(即使是遊戲完結的計分效果都會馬上計分) 攻0 防2 屯兵上限+1 夷平：偷取8vp 無差異（右下「紅人1」表示選擇1名其他玩家卡上的計分效果） draw+: gain 4 vp. | set: +4 vp production. end of age: copy 1 scoring effect on another player's card and score it immediately (even if it is an endgame scoring effect). | raze all: steal 8 vp"
   },
   {
@@ -17574,8 +17574,8 @@
     ],
     "draw_plus": null,
     "v85_change": null,
-    "art_file": "c38c0dd85bdfb4.webp",
-    "ref_file": "99740491736b1d.webp",
+    "art_file": "9313526da0fa24.webp",
+    "ref_file": "54bf7d455731a2.webp",
     "search_blob": "civ-asu-02 emp-362 文明專屬卡 ii_f 通用卡(紫) 飛鳥日本 遣隋唐使 envoys to sui and tang 12內政 或 12軍工（不可混合） 飛鳥日本專屬卡 科技 軍略 文化 副行動打出(⚡) 複製時代牌列本來超前費用為2的卡的打出效果，可支付1內政卡（藍i）改為選擇該卡左或右的卡，本回合不能再打出任何卡。 複製時代牌列本來超前費用為2的卡的打出效果,可支付1內政卡改為選擇該卡左或右的卡,本回不能再打出任何卡 +1內政點產出、+1軍工點產出、+1內政卡產出（藍i）、+1軍工卡產出（紅!）、+1號令點產出、+1vp產出 +1內政點,+1軍工點,+1內政卡,+1軍工卡,+1號令點,+1vp 無差異 play: copy the play effect of the card in the age card row with base advance cost 2 (you may pay 1 civil card to choose the card immediately left or right of it instead); you cannot play any more cards this turn. | set: +1 civil point production, +1 military point production, +1 civil card production, +1 military card production, +1 command point production, +1 vp production."
   },
   {
@@ -17675,8 +17675,8 @@
       "old_name": "亞特蘭提斯",
       "summary": "常駐達成失落組合獎勵由「2內政點(藍六邊形)」改為「2軍工點(紅六邊形)」"
     },
-    "art_file": "1febd1be6db2a6.webp",
-    "ref_file": "3d9014c5020ba4.webp",
+    "art_file": "9d5726921f8de2.webp",
+    "ref_file": "7abaecaf76c37a.webp",
     "search_blob": "civ-atl-00 emp-318 文明 文明 亞特蘭提斯 亞特蘭提斯 atlantis 領袖：阿特拉斯；年代：公元前 ?-9600；首都：波塞多尼亞；難度：3星(★★★)；起始地形配置（左至右）：綠山脈地形(地形-i)、首都位置、綠山脈地形(地形-i)；可設置上限：單位、2建築、不可設置奇觀 建築 城市 科技 常駐：時代i計分標誌及本局勝利標誌為你的失落組合；一輪內你打出的每張卡可提供1標誌，若你能達成失落組合（最少來自4張卡）：獲得2軍工點、1vp。 時代i計分標誌及本局勝利標誌為你的失落組合;一輪內你打出的每張卡可提供1標誌,若你能達成失落組合(最少來自4張卡): 2軍工點 1vp 攻4 防10 屯兵上限+5 攻陷：偷取15vp；撤退 達成失落組合獎勵符號已改為紅六邊形「2軍工點(點在下)」。 ongoing: the age i scoring tags and this game's winning tags form your lost combination; each card you play in a round contributes 1 tag, and if you complete your lost combination (from at least 4 cards), gain 2 military points and 1 vp. | sack: steal 15 vp"
   },
   {
@@ -17774,8 +17774,8 @@
     ],
     "draw_plus": null,
     "v85_change": null,
-    "art_file": "1eed56d504d73a.webp",
-    "ref_file": "7988b42cccfc64.webp",
+    "art_file": "b80102da3c6b32.webp",
+    "ref_file": "a42874aabcd53d.webp",
     "search_blob": "civ-atl-02 emp-320 文明專屬卡 i_f 軍工卡(紅) 亞特蘭提斯 山銅冶煉 orichalcum metallurgy 6軍工 亞特蘭提斯專屬卡 科技 軍略 副行動打出(⚡) 獲得1軍工點，或 已達成失落組合：以-2任選點拿取1單位到手牌。 獲得1軍工點 -或- 已達成失落組合:以-2資源拿取1單位到手牌 +1軍工點產出、+1號令點產出 戰術（戰鬥中打出）：1單位在戰鬥中+2攻擊及+2防禦。 +1軍工點,+1號令點｜1單位在戰鬥中+2攻擊及防禦 無差異（舊文「-2資源」對應符號為紫六邊形「-2任選點」） play: gain 1 military point, or if lost combination is complete: take 1 unit to hand at -2 wild points. | set: +1 military point production, +1 command point production. tactics: 1 unit gains +2 attack and +2 defense in this combat."
   },
   {
@@ -17918,8 +17918,8 @@
     ],
     "draw_plus": null,
     "v85_change": null,
-    "art_file": "1cab3eb8f21602.webp",
-    "ref_file": "25ac9a56524319.webp",
+    "art_file": "b4fe7e2b92f425.webp",
+    "ref_file": "fc1e8400b00a72.webp",
     "search_blob": "civ-ice-01 emp-324 文明專屬卡 i_f 軍工卡(紅) 不列顛凱爾特－愛西尼 布狄卡的反抗 boudica's revolt 3軍工 不列顛凱爾特－愛西尼專屬卡；不能設置此卡 軍略 文化 副行動打出(⚡) 全部玩家從手牌秘密選擇1張卡，然後同時展示，你分配每人至多1卡；其他玩家把該卡放入其內政牌庫頂，你的則進入相應棄牌堆，其後可拿取1張創傷 → 抽1張軍工卡（紅1!）。 ...然後可拿取1創傷,然後抽1軍工卡 不能設置此卡 無差異 play: cannot be set. all players secretly choose 1 card from hand and reveal simultaneously; assign at most 1 card per player (other players put theirs on top of their civil deck; yours goes to its matching discard pile), then you may take 1 scar to draw 1 military card."
   },
   {
@@ -18916,8 +18916,8 @@
     ],
     "draw_plus": null,
     "v85_change": null,
-    "art_file": "6d83a9f563157a.webp",
-    "ref_file": "522e63ce2a8a3e.webp",
+    "art_file": "6f0fde12d7e8a9.webp",
+    "ref_file": "1e42de1005e280.webp",
     "search_blob": "civ-osr-03 emp-358 文明專屬卡 i_f 通用卡(紫) 奧斯若恩王國 兩帝國之門 gateway of two empires 4內政 或 4軍工（不可混合） 奧斯若恩王國專屬卡 軍略 文化 +1軍工卡產出（紅!） 常駐：防守：你+2攻擊；常駐：其他玩家與你以外的玩家戰鬥時：攻守雙方各+2攻擊，你從自身vp扣除並給予戰鬥雙方各1vp。 +1軍工卡｜你防守時+2攻擊｜其他玩家與你以外的玩家戰鬥時:+2攻擊,你給戰鬥雙方1vp 【設計確認】其他兩名玩家交戰時，攻守雙方各+2攻擊，由奧斯若恩自身vp扣除並轉交戰鬥雙方各1vp（無打出效果）。 set: +1 military card production. ongoing (combat): when defending, +2 attack; whenever two other players fight each other, both attacker and defender gain +2 attack, and you transfer 1 vp from your vp to each of them."
   },
   {
@@ -19232,8 +19232,8 @@
     ],
     "draw_plus": null,
     "v85_change": null,
-    "art_file": "7459cc6289817e.webp",
-    "ref_file": "e68dd3d43c42f9.webp",
+    "art_file": "59935ab46405d7.webp",
+    "ref_file": "da651f817792ae.webp",
     "search_blob": "civ-ant-01 emp-338 文明專屬卡 i_f 軍工卡(紅) 安提柯帝國 攻城巨塔 helepolis (siege tower) 5軍工 安提柯帝國專屬卡 單位 攻城單位 戰術（戰鬥中打出） 對在此戰鬥的敵方建築群造成 3 點建築非戰鬥傷害（計入修繕債務）。 對全部在此戰鬥的敵方建築造成3傷害 常駐：相鄰此卡的敵方建築群於清理階段無法回復防禦。 鄰近此卡的敵方建築不能回復防禦 攻2 防5 移速1 拿取1張創傷 無差異 tactics: deal 3 building non-combat damage to the enemy building group (counts toward repair debt). | set: ongoing: enemy building groups adjacent to this unit cannot heal defense during cleanup. | destruction: take 1 scar."
   },
   {
@@ -19535,7 +19535,7 @@
     "cost_num": null,
     "cost_type": "none",
     "promote_badge": "",
-    "restrictions": "領袖：吉爾伽美什；年代：公元前 3500-2000；首都：烏爾；難度：4星(★★★★)；起始地形配置：首都位置；可設置上限：單位、2建築、不可設置奇觀",
+    "restrictions": "領袖：吉爾伽美什；年代：公元前 3500-2000；首都：烏魯克；難度：4星(★★★★)；起始地形配置：首都位置；可設置上限：單位、2建築、不可設置奇觀",
     "tags": [
       "建築",
       "城市",
@@ -19561,9 +19561,9 @@
     ],
     "draw_plus": null,
     "v85_change": null,
-    "art_file": "33a0b45e51eb18.webp",
-    "ref_file": "47356d420ebb67.webp",
-    "search_blob": "civ-sum-00 emp-326 文明 文明 蘇美爾 蘇美爾 sumeria 領袖：吉爾伽美什；年代：公元前 3500-2000；首都：烏爾；難度：4星(★★★★)；起始地形配置：首都位置；可設置上限：單位、2建築、不可設置奇觀 建築 城市 農業 科技 文化 常駐：你不能在主行動從時代牌列拿取非單位/建築的卡；你擁有一專屬主行動—幸運抽蛋：在時代i/ii/iii支付5/6/7內政/軍工點(可混合)，然後把時代牌組最底的1卡在不檢視的情況下放入你其中1牌庫，然後洗牌。 你不能在主行動從時代牌列拿取非單位/建築的卡;你擁有一專屬主行動—幸運抽蛋:在時代i/ii/iii支付5/6/7內政/軍工點(可混合),然後把時代牌組最底的1卡在不檢視的情況下放入你其中1牌庫,然後洗牌 攻4 防13 屯兵上限+5 攻陷：偷取15vp；撤退 無差異 ongoing: you cannot take non-unit, non-building cards from the age card row as a main action. exclusive main action (lucky draw): in age i/ii/iii, pay 5/6/7 civil or military points (may mix) to put the bottom card of the age deck face-down into one of your decks, then shuffle. | sack: steal 15 vp"
+    "art_file": "816a742591645c.webp",
+    "ref_file": "c4e885c1ee8108.webp",
+    "search_blob": "civ-sum-00 emp-326 文明 文明 蘇美爾 蘇美爾 sumeria 領袖：吉爾伽美什；年代：公元前 3500-2000；首都：烏爾；難度：4星(★★★★)；起始地形配置：首都位置；可設置上限：單位、2建築、不可設置奇觀 建築 城市 農業 科技 文化 常駐：你不能在主行動從時代牌列拿取非單位/建築的卡；你擁有一專屬主行動—幸運抽蛋：在時代i/ii/iii支付5/6/7內政/軍工點(可混合)，然後把時代牌組最底的1卡在不檢視的情況下放入你其中1牌庫，然後洗牌。 你不能在主行動從時代牌列拿取非單位/建築的卡;你擁有一專屬主行動—幸運抽蛋:在時代i/ii/iii支付5/6/7內政/軍工點(可混合),然後把時代牌組最底的1卡在不檢視的情況下放入你其中1牌庫,然後洗牌 攻4 防13 屯兵上限+5 攻陷：偷取15vp；撤退 無差異 ongoing: you cannot take non-unit, non-building cards from the age card row as a main action. exclusive main action (lucky draw): in age i/ii/iii, pay 5/6/7 civil or military points (may mix) to put the bottom card of the age deck face-down into one of your decks, then shuffle. | sack: steal 15 vp 烏魯克 uruk"
   },
   {
     "id": "CIV-SUM-01",
@@ -19609,8 +19609,8 @@
     ],
     "draw_plus": null,
     "v85_change": null,
-    "art_file": "0dbe100f768b48.webp",
-    "ref_file": "878e78106ab8c1.webp",
+    "art_file": "08b1817bf10247.webp",
+    "ref_file": "c188e0e3fdc65e.webp",
     "search_blob": "civ-sum-01 emp-329 文明專屬卡 i_f 內政卡(藍) 蘇美爾 吉爾伽美什史詩 epic of gilgamesh 6內政 蘇美爾專屬卡 文化 文化 副行動打出(⚡) 以-2任選點費用拿取1卡，獲得2vp。 以-2費用拿取1卡,獲得2vp 設置時立即觸發：從1非蘇美爾玩家的棄牌堆或打出區拿取1卡，該玩家拿取此卡。 從1非蘇美爾玩家的棄牌堆或打出區拿取1卡,該玩家拿取此卡 無差異（減費符號為紫六邊形「-2任選點」） play: take 1 card at -2 wild points and gain 2 vp. | set: on set: take 1 card from a non-sumeria player's discard pile or play area; that player takes this card."
   },
   {
@@ -19676,8 +19676,8 @@
       "raw_text": "獲得2內政點及2號令點。"
     },
     "v85_change": null,
-    "art_file": "c2c7281ec6d531.webp",
-    "ref_file": "ca4c9d347e73fa.webp",
+    "art_file": "daf80e4f82f857.webp",
+    "ref_file": "c1698be8b6babf.webp",
     "search_blob": "civ-sum-02 emp-327 文明專屬卡 i_f 內政卡(藍) 蘇美爾 新月沃土 fertile crescent 6內政 蘇美爾專屬卡 農業 文化 抽到時打出(+) 獲得2內政點及2號令點。 獲得2軍工點及號令點 +1儲備等級 或 +1貿易等級 常駐：打出耕種：獲得1內政點。 打出耕種(基礎卡):獲得1內政點｜+1儲備等級/貿易等級 【設計確認｜符號優先】打出符號明確為「藍六邊形2（2內政點）及2號令點」；卡面底字誤植為「2軍工點及號令點」，依規則以符號為準。 draw+: gain 2 civil points and 2 command points. | set: +1 storage level or +1 trade level. ongoing: when you play farming, gain 1 civil point."
   },
   {
@@ -19743,8 +19743,8 @@
       "raw_text": "獲得1軍工點、1VP，抽1張軍工卡（紅1!）。"
     },
     "v85_change": null,
-    "art_file": "382ccb3a066e05.webp",
-    "ref_file": "98e854e546c8f9.webp",
+    "art_file": "ebfea376a65a0d.webp",
+    "ref_file": "95b50910810cf1.webp",
     "search_blob": "civ-sum-03 emp-328 文明專屬卡 i_f 軍工卡(紅) 蘇美爾 書吏/楔形文字 scribe / cuneiform 6軍工 蘇美爾專屬卡 科技 文化 抽到時打出(+) 獲得1軍工點、1vp，抽1張軍工卡（紅1!）。 獲得1軍工點及vp,抽1軍工卡 +2軍工點產出、+2vp產出 每時代一次副行動：移除1個已設置的科技(非建築)或勝利標誌 → 進行兩次幸運抽蛋。 +2軍工點,+2vp｜移除1已設置的非建築科學/勝利標誌:... 無差異（打出符號明確為1vp；舊文「非建築科學」對應「科技(非建築)」圖示） draw+: gain 1 military point and 1 vp; draw 1 military card. | set: +2 military point production, +2 vp production. action (age): remove 1 set science (non-building) or winning tag to perform lucky draw twice."
   },
   {
@@ -21572,8 +21572,8 @@
     ],
     "draw_plus": null,
     "v85_change": null,
-    "art_file": "f330359de16fad.webp",
-    "ref_file": "53dff738d80065.webp",
+    "art_file": "4415366f79e392.webp",
+    "ref_file": "8a50286c149d69.webp",
     "search_blob": "cs-01-u emp-424 城邦單位 城邦單位 阿克蘇姆 阿克蘇姆戰象 aksumite war elephant 6軍工 所屬城邦：阿克蘇姆 單位 騎兵 戰術（戰鬥中打出） 重排敵方戰列（建築群位置不變），且你在此戰鬥中 +3 攻擊。 調亂敵方戰列(建築位置不變),你在此戰鬥+3攻擊 常駐（戰鬥）：此卡防守時，全部玩家在此戰鬥中 -2 攻擊。常駐：從時代 ii 開始，此卡 +1 移速。 此卡防守:全部玩家-2攻擊 | 從時代ii開始:此卡+1移速 攻擊6 / 防禦5 / 移速1 拿取2張創傷，及此卡進入破壞者的棄牌堆 無差異（打出區舊文字補充「建築位置不變」及「在此戰鬥」；下部「此卡防守」之黑人圖示表示全部玩家-2攻擊） attack 6, defense 5, speed 1 | tactics: reorder the enemy battleline (building group position unchanged), and you get +3 attack in this combat. | set: ongoing (combat): when this card defends, all players get -2 attack in this combat. ongoing: starting in age ii, this card gets +1 speed. | destruction: take 2 scars, and this card goes to the destroyer's discard pile."
   },
   {
