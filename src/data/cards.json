@@ -15843,7 +15843,7 @@
     "cost_num": null,
     "cost_type": "none",
     "promote_badge": "",
-    "restrictions": "領袖：徵氏姊妹；年代：公元後40-43；首都：麓冷；起始地形（左至右）：[紅箭頭(首都), 專屬地形《樹林》]（左側直接緊鄰城邦，無左側地形-I）；難度：2星；可設置：單位；2建築（不可設置奇觀）",
+    "restrictions": "領袖：徵氏姊妹；年代：公元後40-43；首都：麊泠；起始地形（左至右）：[紅箭頭(首都), 專屬地形《樹林》]（左側直接緊鄰城邦，無左側地形-I）；難度：2星；可設置：單位；2建築（不可設置奇觀）",
     "tags": [
       "建築",
       "城市",
@@ -15870,7 +15870,7 @@
     "v85_change": null,
     "art_file": "d48a317239e34e.webp",
     "ref_file": "42bb669f26eef7.webp",
-    "search_blob": "civ-lac-00 emp-291 文明 文明 雒越義軍 雒越義軍 lạc việt uprising 領袖：徵氏姊妹；年代：公元後40-43；首都：麓冷；起始地形（左至右）：[紅箭頭(首都), 專屬地形《樹林》]（左側直接緊鄰城邦，無左側地形-i）；難度：2星；可設置：單位；2建築（不可設置奇觀） 建築 城市 軍略 +1軍工點產出 常駐：你在樹林的單位能調遣至任一地形-ii的相鄰位置；你在地形-ii的單位能調遣至任一樹林的相鄰位置。 +1軍工點；你在樹林的單位能調遣至任一地形-ii的相鄰位置; 你在地形-ii的單位能調遣至任一樹林的相鄰位置 攻擊4 / 防禦12 / 屯兵上限+5 / 可設置：單位；2建築（不可設置奇觀） 攻陷：偷取15vp；撤退 無差異 setup: no left terrain-i; starts with exclusive terrain woods on right. | +1 military point production. | ongoing: your units in woods may activate to any space adjacent to any terrain-ii; your units in terrain-ii may activate to any space adjacent to any woods. | sack: steal 15 vp"
+    "search_blob": "civ-lac-00 emp-291 文明 文明 雒越義軍 雒越義軍 lạc việt uprising 領袖：徵氏姊妹；年代：公元後40-43；首都：麊泠；起始地形（左至右）：[紅箭頭(首都), 專屬地形《樹林》]（左側直接緊鄰城邦，無左側地形-i）；難度：2星；可設置：單位；2建築（不可設置奇觀） 建築 城市 軍略 +1軍工點產出 常駐：你在樹林的單位能調遣至任一地形-ii的相鄰位置；你在地形-ii的單位能調遣至任一樹林的相鄰位置。 +1軍工點；你在樹林的單位能調遣至任一地形-ii的相鄰位置; 你在地形-ii的單位能調遣至任一樹林的相鄰位置 攻擊4 / 防禦12 / 屯兵上限+5 / 可設置：單位；2建築（不可設置奇觀） 攻陷：偷取15vp；撤退 無差異 setup: no left terrain-i; starts with exclusive terrain woods on right. | +1 military point production. | ongoing: your units in woods may activate to any space adjacent to any terrain-ii; your units in terrain-ii may activate to any space adjacent to any woods. | sack: steal 15 vp"
   },
   {
     "id": "CIV-LAC-01",
