@@ -4580,7 +4580,25 @@
     "v85_change": null,
     "art_file": "378e31557e9931.webp",
     "ref_file": "ee800809c5cdc9.webp",
-    "search_blob": "a2-r13 emp-088, emp-089 時代ii ii_b 軍工卡(紅) 重裝騎士 heavy knight 8軍工 單位 騎兵 文化 抽到時打出(+) 獲得2號令點及2vp。 獲得2號令點及vp 常駐：若此卡是戰列首位，你在該戰鬥+2防禦，你獲得2vp。 若此卡是戰列首位,你在該戰鬥+2防禦,你獲得2vp 攻擊4 / 防禦8 / 移速2 拿取2張創傷、獲得2債務。 上方舊文寫「獲得2號令點及vp」未明確標示vp數值，符號明確為2vp（含2款異畫插畫，詳見「異畫與美術清單」分頁）。 draw+: gain 2 command points and 2 vp. | set: ongoing (combat): if this card is at the front of your battleline, you gain +2 defense in that combat and gain 2 vp. | destruction: take 2 scars and gain 2 debt."
+    "search_blob": "a2-r13 emp-088, emp-089 時代ii ii_b 軍工卡(紅) 重裝騎士 heavy knight 8軍工 單位 騎兵 文化 抽到時打出(+) 獲得2號令點及2vp。 獲得2號令點及vp 常駐：若此卡是戰列首位，你在該戰鬥+2防禦，你獲得2vp。 若此卡是戰列首位,你在該戰鬥+2防禦,你獲得2vp 攻擊4 / 防禦8 / 移速2 拿取2張創傷、獲得2債務。 上方舊文寫「獲得2號令點及vp」未明確標示vp數值，符號明確為2vp（含2款異畫插畫，詳見「異畫與美術清單」分頁）。 draw+: gain 2 command points and 2 vp. | set: ongoing (combat): if this card is at the front of your battleline, you gain +2 defense in that combat and gain 2 vp. | destruction: take 2 scars and gain 2 debt.",
+    "variants": [
+      {
+        "label": "異畫 1",
+        "legacy_id": "EMP-088",
+        "ref_file": "ee800809c5cdc9.webp",
+        "art_file": "378e31557e9931.webp",
+        "pdf_page": 13,
+        "slot": "r1_c1"
+      },
+      {
+        "label": "異畫 2",
+        "legacy_id": "EMP-089",
+        "ref_file": "08392a04293c6d.webp",
+        "art_file": "a47e8cffc4d237.webp",
+        "pdf_page": 13,
+        "slot": "r1_c2"
+      }
+    ]
   },
   {
     "id": "A2-R14",

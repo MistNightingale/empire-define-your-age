@@ -211,6 +211,8 @@ const EFFECT_OPTIONS: EffectOpt[] = [...RESOURCE_EFFECT_OPTIONS, ...MECHANIC_EFF
   })
 );
 
+const AGE_ROW_CATS = new Set(['時代I', '時代II', '時代III']);
+
 const CATEGORY_GROUPS = [
   {
     id: 'age_row',
@@ -598,8 +600,10 @@ export function App() {
         : ALL_CARDS.filter((c) => matchesWithSkip(c, 'tags'));
 
     const cats: Record<string, number> = {};
+    const catTypes: Record<string, number> = {};
     catBase.forEach((c) => {
-      cats[c.category] = (cats[c.category] || 0) + 1;
+      catTypes[c.category] = (catTypes[c.category] || 0) + 1;
+      cats[c.category] = (cats[c.category] || 0) + (AGE_ROW_CATS.has(c.category) ? (c.copies ?? 1) : 1);
     });
 
     const frames: Record<string, number> = {};
@@ -626,7 +630,7 @@ export function App() {
       effs[eo.key] = filteredCards.filter((c) => eo.test(c)).length;
     });
 
-    return { cats, frames, tags, trigs, effs };
+    return { cats, catTypes, frames, tags, trigs, effs };
   }, [filteredCards, qTokens, scope, selectedFaction, onlyV85Changed, onlyDiff, civStar, selectedCats, selectedFrames, selectedTags, tagMode, selectedTriggers, selectedEffects, minCost, maxCost]);
 
   const displayedCards = filteredCards.slice(0, renderLimit);
@@ -946,12 +950,18 @@ export function App() {
                       {grp.cats.map((cat) => {
                         const active = selectedCats.includes(cat);
                         const cnt = facetCounts.cats[cat] || 0;
+                        const typeCnt = facetCounts.catTypes[cat] || 0;
                         const disp = CAT_DISPLAY[cat];
+                        const isAgeRow = AGE_ROW_CATS.has(cat);
                         return (
                           <button
                             key={cat}
                             onClick={() => toggleItem(selectedCats, cat, setSelectedCats)}
-                            title={disp?.title}
+                            title={
+                              isAgeRow
+                                ? `實際牌庫共 ${cnt} 張（${typeCnt} 款獨特卡）`
+                                : disp?.title
+                            }
                             className={`rounded-lg border px-2 py-0.5 text-[11px] font-semibold transition-colors ${
                               active
                                 ? 'border-slate-900 bg-slate-900 text-white shadow-2xs'
@@ -1230,20 +1240,26 @@ export function App() {
             </section>
 
             {/* Count Status Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs font-bold text-slate-600">
-              <span>
-                符合條件：<strong className="text-base text-slate-900">{filteredCards.length}</strong> /{' '}
-                {ALL_CARDS.length} 張卡牌（點擊任一卡牌可查看 V8.5 PDF 原圖對照）
-              </span>
-              {filteredCards.length > renderLimit && (
-                <button
-                  onClick={() => setRenderLimit(filteredCards.length)}
-                  className="text-blue-700 hover:underline"
-                >
-                  一次展開全部 {filteredCards.length} 張
-                </button>
-              )}
-            </div>
+            {(() => {
+              const filteredPhysicalCount = filteredCards.reduce((sum, c) => sum + (c.copies ?? 1), 0);
+              return (
+                <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs font-bold text-slate-600">
+                  <span>
+                    符合條件：<strong className="text-base text-slate-900">{filteredCards.length}</strong> 款（共{' '}
+                    <strong className="text-slate-900">{filteredPhysicalCount}</strong> 張實體卡） /{' '}
+                    {ALL_CARDS.length} 款（點擊任一卡牌可查看 V8.5 PDF 原圖對照）
+                  </span>
+                  {filteredCards.length > renderLimit && (
+                    <button
+                      onClick={() => setRenderLimit(filteredCards.length)}
+                      className="text-blue-700 hover:underline"
+                    >
+                      一次展開全部 {filteredCards.length} 張
+                    </button>
+                  )}
+                </div>
+              );
+            })()}
 
             {/* Results */}
             {filteredCards.length === 0 ? (

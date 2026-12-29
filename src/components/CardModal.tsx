@@ -27,7 +27,12 @@ export const CardModal: React.FC<{
   onClose: () => void;
 }> = ({ card, allCards, navCards, onSelectCard, onAddToSim, isComparing, onToggleCompare, onClose }) => {
   const [mobileTab, setMobileTab] = useState<'rendered' | 'original'>('original');
+  const [variantIdx, setVariantIdx] = useState(0);
   const bodyRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setVariantIdx(0);
+  }, [card?.id]);
 
   const navList = navCards && navCards.length > 0 ? navCards : allCards;
   const navIdx = card ? navList.findIndex((c) => c.id === card.id) : -1;
@@ -75,6 +80,18 @@ export const CardModal: React.FC<{
 
   if (!card) return null;
 
+  const variants = card.variants && card.variants.length > 1 ? card.variants : null;
+  const activeVariant = variants ? variants[Math.min(variantIdx, variants.length - 1)] : null;
+  const displayCard: EmpireCard = activeVariant
+    ? {
+        ...card,
+        ref_file: activeVariant.ref_file,
+        art_file: activeVariant.art_file,
+        pdf_page: activeVariant.pdf_page ?? card.pdf_page,
+        slot: activeVariant.slot ?? card.slot,
+      }
+    : card;
+
   const handleJumpCard = (target: EmpireCard) => {
     onSelectCard(target);
     bodyRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
@@ -103,6 +120,11 @@ export const CardModal: React.FC<{
             {(card.copies ?? 1) > 1 && (
               <span className="rounded bg-emerald-700/80 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-100">
                 ×{card.copies}
+              </span>
+            )}
+            {variants && (
+              <span className="rounded bg-amber-500/90 px-1.5 py-0.5 text-[10px] font-bold text-slate-950">
+                {variants.length} 款異畫
               </span>
             )}
             <div className="min-w-0">
@@ -210,12 +232,41 @@ export const CardModal: React.FC<{
             >
               <div className="mb-2 flex items-center justify-between text-xs font-bold text-slate-600">
                 <span>V8.5 PDF 原圖（含圖示原貌）</span>
-                <span>p.{card.pdf_page} {card.slot}</span>
+                <span>p.{displayCard.pdf_page} {displayCard.slot}</span>
               </div>
+              {variants && (
+                <div className="mb-2.5 flex flex-wrap items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 p-2">
+                  <span className="text-[11px] font-extrabold text-amber-900">異畫切換：</span>
+                  {variants.map((v, i) => {
+                    const active = i === Math.min(variantIdx, variants.length - 1);
+                    return (
+                      <button
+                        key={v.legacy_id}
+                        type="button"
+                        onClick={() => setVariantIdx(i)}
+                        className={`flex items-center gap-1.5 rounded-lg border px-2 py-1 text-[11px] font-bold transition ${
+                          active
+                            ? 'border-amber-600 bg-amber-500 text-slate-950 shadow-sm'
+                            : 'border-amber-200 bg-white text-slate-700 hover:border-amber-400 hover:bg-amber-100'
+                        }`}
+                      >
+                        <img
+                          src={`./cards_ref/${v.ref_file}`}
+                          alt={`${card.card_name} ${v.label}`}
+                          className="h-8 w-6 rounded object-cover shadow-2xs"
+                        />
+                        <span>
+                          {v.label} · {v.legacy_id}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
               <div className="overflow-hidden rounded-xl border border-slate-300 bg-slate-100 shadow-inner">
                 <img
-                  src={`./cards_ref/${card.ref_file}`}
-                  alt={`${card.card_name} 原圖`}
+                  src={`./cards_ref/${displayCard.ref_file}`}
+                  alt={`${card.card_name} 原圖${activeVariant ? ` (${activeVariant.label})` : ''}`}
                   className="mx-auto max-h-[540px] w-auto object-contain"
                 />
               </div>
@@ -232,7 +283,7 @@ export const CardModal: React.FC<{
                   <div className="mb-2 text-xs font-bold text-slate-600">
                     標準化重繪卡面（符號優先校對版）
                   </div>
-                  <ProgrammaticCard card={card} onSelect={() => {}} showOriginalToggle={false} />
+                  <ProgrammaticCard card={displayCard} onSelect={() => {}} showOriginalToggle={false} />
                 </div>
 
                 <div className="flex flex-col gap-3 text-xs">

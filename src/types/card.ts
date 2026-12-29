@@ -32,11 +32,21 @@ export interface V85ChangeInfo {
   summary: string;
 }
 
+export interface CardArtVariant {
+  label: string;
+  legacy_id: string;
+  ref_file: string;
+  art_file: string;
+  pdf_page?: number;
+  slot?: string;
+}
+
 export interface EmpireCard {
   id: string;
   canonical_id?: string;
   legacy_id?: string;
   copies?: number;
+  variants?: CardArtVariant[];
   oracle_en?: string;
   is_expansion: boolean;
   pdf_page: number;
